@@ -1,0 +1,2657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SULTAN | متجر الشحن والخدمات الرقمية</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        crimsonbg: '#120608',
+                        crimsoncard: '#1b090d',
+                        crimsoninput: '#220b10',
+                        redbrand: '#ef4444',
+                        reddark: '#991b1b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #120608;
+            color: #fff1f2;
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 85% 10%, rgba(239, 68, 68, 0.11) 0%, transparent 45%),
+                radial-gradient(circle at 15% 60%, rgba(185, 28, 28, 0.09) 0%, transparent 50%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #120608;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f1118;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ef4444;
+        }
+
+        /* Category Card Crimson Neon Aesthetic */
+        .category-neon-card {
+            background: linear-gradient(135deg, #16070a 0%, #270b11 55%, #19070b 100%);
+            border: 1px solid rgba(239, 68, 68, 0.28);
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(239, 68, 68, 0.07);
+            transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .category-neon-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(239, 68, 68, 0.24), transparent 65%);
+            opacity: 0.75;
+            pointer-events: none;
+        }
+        .category-neon-card:hover {
+            transform: translateY(-3px);
+            border-color: #ef4444;
+            box-shadow: 0 10px 28px rgba(239, 68, 68, 0.25), inset 0 0 24px rgba(239, 68, 68, 0.15);
+        }
+
+        .glass-crimson {
+            background: rgba(27, 9, 13, 0.92);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(239, 68, 68, 0.22);
+        }
+
+        .red-pill-btn {
+            background: linear-gradient(90deg, #dc2626 0%, #ef4444 100%);
+            box-shadow: 0 4px 18px rgba(239, 68, 68, 0.38);
+            transition: all 0.2s ease;
+        }
+        .red-pill-btn:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 6px 24px rgba(239, 68, 68, 0.52);
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .drawer-enter {
+            animation: slideInRight 0.25s ease-out forwards;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: fadeUp 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col select-none sm:select-auto">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] flex flex-col gap-2 w-full max-w-sm px-4 pointer-events-none"></div>
+
+    <!-- ==================== 1. TOP HEADER BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-[#120608]/95 backdrop-blur-md border-b border-red-500/20">
+        <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- Right: Hamburger Menu Button -->
+            <button onclick="openDrawer()" aria-label="القائمة" class="w-11 h-11 rounded-xl bg-[#1b090d] hover:bg-[#2a0d14] border border-red-500/25 flex items-center justify-center text-[#ef4444] text-xl transition">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Center: Brand Title + Geometric Logo -->
+            <div onclick="navigateTo('home')" class="cursor-pointer flex items-center gap-2.5">
+                <h1 id="header-store-title" class="text-lg sm:text-xl font-black text-white tracking-wider">
+                    SULTAN
+                </h1>
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#991b1b] to-[#ef4444] p-0.5 shadow-lg shadow-red-600/30 flex items-center justify-center">
+                    <div class="w-full h-full bg-[#120608] rounded-[10px] flex items-center justify-center">
+                        <svg class="w-5 h-5 text-[#ef4444]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 3L4 9l8 4 8-4-8-6z" fill="rgba(239,68,68,0.25)"/>
+                            <path d="M4 14l8 4 8-4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 18l8 4 8-4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left: Notification Bell with Red Badge -->
+            <div class="relative">
+                <button onclick="toggleNotificationsPopover()" aria-label="الإشعارات" class="w-11 h-11 rounded-2xl bg-[#1b090d] hover:bg-[#2a0d14] border border-red-500/25 flex items-center justify-center text-red-100 text-lg transition relative">
+                    <i class="fa-regular fa-bell"></i>
+                    <span id="notif-badge" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold flex items-center justify-center shadow-md border-2 border-[#120608]">
+                        +9
+                    </span>
+                </button>
+
+                <!-- Notifications Popover -->
+                <div id="notif-popover" class="hidden absolute left-0 mt-2 w-80 sm:w-96 rounded-2xl glass-crimson shadow-2xl border border-red-500/35 p-4 z-50 animate-fade-up">
+                    <div class="flex items-center justify-between border-b border-red-500/20 pb-2.5 mb-3">
+                        <span class="font-bold text-sm text-white flex items-center gap-2">
+                            <i class="fa-solid fa-bell text-[#ef4444]"></i> الإشعارات والتنبيهات
+                        </span>
+                        <button onclick="markAllNotifsRead()" class="text-xs text-[#ef4444] hover:underline">تعيين كمقروء</button>
+                    </div>
+                    <div id="notif-list" class="space-y-2 max-h-72 overflow-y-auto text-xs"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. SEARCH BAR & WALLET BAR ==================== -->
+    <section id="top-utility-section" class="max-w-5xl w-full mx-auto px-4 pt-3 pb-2 space-y-3.5">
+        <!-- Search Input Box -->
+        <div class="relative flex items-center bg-[#1b090d] border border-red-500/25 focus-within:border-[#ef4444] rounded-2xl p-1.5 shadow-inner transition">
+            <input
+                type="text"
+                id="global-search-input"
+                oninput="handleSearchInput(this.value)"
+                placeholder="ابحث عن منتج أو قسم أو خدمة..."
+                class="w-full bg-transparent px-3.5 py-2 text-sm text-white placeholder-red-200/45 outline-none"
+            >
+            <button onclick="handleSearchInput(document.getElementById('global-search-input').value)" class="w-10 h-10 rounded-xl bg-[#2b0d14] hover:bg-[#ef4444] text-[#ef4444] hover:text-white flex items-center justify-center transition shrink-0">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <!-- Wallet Balance & "+ إضافة رصيد" Pill Button -->
+        <div class="flex items-center justify-between gap-3 px-1">
+            <!-- Right: User Balance -->
+            <div onclick="navigateTo('balance')" class="cursor-pointer group">
+                <div class="flex items-baseline gap-1.5">
+                    <span class="text-sm sm:text-base font-bold text-red-100/80">رصيدك</span>
+                    <span id="wallet-balance-usd" class="text-lg sm:text-xl font-black text-white group-hover:text-[#ef4444] transition">0 USD</span>
+                </div>
+                <div class="text-[11px] text-red-300/80 font-medium">
+                    المعادل: <span id="wallet-balance-syp">0 ل.س</span> • <span class="text-red-200/60 font-mono">ID: <span id="wallet-user-id">849201</span></span>
+                </div>
+            </div>
+
+            <!-- Left: Prominent Red "+ إضافة رصيد" Button -->
+            <button onclick="navigateTo('deposits')" class="red-pill-btn px-5 sm:px-7 py-2.5 sm:py-3 rounded-full text-white font-extrabold text-sm sm:text-base flex items-center gap-2 shrink-0">
+                <i class="fa-solid fa-plus text-sm"></i>
+                <span>إضافة رصيد</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 3. MAIN DYNAMIC CONTENT AREA ==================== -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-3 pb-24">
+
+        <!-- HOME VIEW (Hero Slider + "تصفح الفئات" Grid) -->
+        <div id="view-home" class="space-y-6 animate-fade-up">
+            <!-- Promo Hero Slider Banner -->
+            <div class="relative rounded-2xl overflow-hidden border border-red-500/35 shadow-xl bg-[#18070b]">
+                <div id="hero-slides-container" class="relative h-32 sm:h-44 md:h-48"></div>
+                <div id="hero-dots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 flex items-center gap-1.5 z-10 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm"></div>
+            </div>
+
+            <!-- Search Results Container -->
+            <div id="search-results-section" class="hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">نتائج البحث</h2>
+                    <button onclick="clearSearch()" class="text-xs text-[#ef4444] hover:underline">مسح البحث</button>
+                </div>
+                <div id="search-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+            </div>
+
+            <!-- "تصفح الفئات" Section Header -->
+            <div id="categories-section" class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">تصفح الفئات</h2>
+                    <button onclick="showAllCategoriesModal()" class="text-xs sm:text-sm text-red-200/80 hover:text-[#ef4444] font-semibold transition">
+                        عرض جميع الفئات
+                    </button>
+                </div>
+
+                <!-- 2-Column / 3-Column Crimson Category Grid -->
+                <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+
+                <!-- Custom Menus Section -->
+                <div id="home-custom-menus-wrapper" class="hidden pt-3 space-y-3">
+                    <h3 class="text-base sm:text-lg font-extrabold text-red-300 flex items-center gap-2">
+                        <i class="fa-solid fa-crown text-[#ef4444]"></i> قوائم وعروض خاصة
+                    </h3>
+                    <div id="home-custom-menus-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HIERARCHICAL CATEGORY & SUBCATEGORIES EXPLORER VIEW -->
+        <div id="view-category-products" class="hidden space-y-4 animate-fade-up"></div>
+
+        <!-- CUSTOM MENU VIEW -->
+        <div id="view-custom-menu" class="hidden space-y-4 animate-fade-up"></div>
+
+        <!-- MY BALANCE VIEW ("رصيدي") -->
+        <div id="view-balance" class="hidden space-y-5 animate-fade-up"></div>
+
+        <!-- DEPOSITS VIEW ("طرق الإيداع") -->
+        <div id="view-deposits" class="hidden space-y-5 animate-fade-up"></div>
+
+        <!-- MY ORDERS VIEW ("طلباتي") -->
+        <div id="view-orders" class="hidden space-y-5 animate-fade-up"></div>
+
+        <!-- HOW TO TOP-UP VIEW ("كيفية الشحن") -->
+        <div id="view-howto" class="hidden space-y-5 animate-fade-up"></div>
+
+        <!-- ADMIN CONTROL PANEL VIEW ("تحكم الإدارة") -->
+        <div id="view-admin" class="hidden space-y-5 animate-fade-up"></div>
+
+    </main>
+
+    <!-- ==================== 4. FLOATING SUPPORT BUTTON ==================== -->
+    <button onclick="openSupportModal()" title="الدعم الفني وكيفية الشحن" class="fixed bottom-5 left-5 z-40 w-14 h-14 rounded-full bg-gradient-to-tr from-[#991b1b] to-[#ef4444] text-white shadow-lg shadow-red-600/45 flex items-center justify-center text-2xl hover:scale-105 active:scale-95 transition border-2 border-red-300/30">
+        <i class="fa-solid fa-headset"></i>
+    </button>
+
+    <!-- ==================== 5. SLIDE-OVER NAVIGATION DRAWER ==================== -->
+    <div id="nav-drawer-backdrop" onclick="closeDrawer()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden">
+        <aside onclick="event.stopPropagation()" class="w-72 sm:w-80 h-full bg-[#16070a] border-l border-red-500/25 p-5 flex flex-col justify-between drawer-enter overflow-y-auto">
+            <div class="space-y-5">
+                <div class="flex items-center justify-between border-b border-red-500/20 pb-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-[#ef4444]/15 border border-[#ef4444]/40 flex items-center justify-center text-[#ef4444]">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div id="drawer-store-name" class="font-extrabold text-white text-sm">SULTAN</div>
+                            <div class="text-[11px] text-red-200/60 font-mono">ID: <span id="drawer-user-id">849201</span></div>
+                        </div>
+                    </div>
+                    <button onclick="closeDrawer()" class="w-8 h-8 rounded-lg bg-[#260c12] text-red-200 hover:text-white flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div id="drawer-welcome-msg" class="text-xs text-red-100/90 bg-red-950/50 border border-red-500/25 rounded-xl p-3 leading-relaxed"></div>
+
+                <nav id="drawer-nav-links" class="space-y-1.5"></nav>
+            </div>
+
+            <div class="pt-4 border-t border-red-500/20 space-y-2">
+                <button onclick="navigateTo('admin'); closeDrawer();" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-red-800 to-rose-700 hover:from-red-700 hover:to-rose-600 text-white font-bold text-sm flex items-center justify-between shadow-lg">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved"></i> تحكم الإدارة</span>
+                    <span id="drawer-admin-badge" class="bg-red-500 text-white text-xs px-2 py-0.5 rounded-full font-extrabold">0</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==================== 6. PURCHASE & DEDUCTION MODAL ==================== -->
+    <div id="purchase-modal" onclick="closePurchaseModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div onclick="event.stopPropagation()" class="bg-[#1a090d] border border-red-500/40 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative animate-fade-up">
+            <button onclick="closePurchaseModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-[#2b0d14] hover:bg-red-600 text-red-200 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="purchase-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 7. SUPPORT / QUICK HELP MODAL ==================== -->
+    <div id="support-modal" onclick="closeSupportModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div onclick="event.stopPropagation()" class="bg-[#1a090d] border border-red-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-fade-up space-y-4">
+            <button onclick="closeSupportModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-[#2b0d14] hover:bg-red-600 text-red-200 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-red-500/20 text-[#ef4444] flex items-center justify-center text-2xl">
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-extrabold text-white">مركز الدعم والمساعدة</h3>
+                    <p class="text-xs text-red-200/70">فريق الدعم متواجد 24/7 لخدمتك</p>
+                </div>
+            </div>
+            <div class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 text-xs text-red-100/90 space-y-2 leading-relaxed">
+                <p><strong class="text-[#ef4444]">• سعر الصرف الحالي:</strong> 1 USD = <span id="support-rate-val">15,000</span> ل.س</p>
+                <p><strong class="text-[#ef4444]">• آيدي حسابك:</strong> <span id="support-uid-val" class="font-mono text-white">849201</span></p>
+                <p>• لأي استفسار حول طلب قيد التنفيذ، يمكنك متابعة حالة الطلب والردود من قسم <strong>طلباتي</strong>.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="closeSupportModal(); navigateTo('howto');" class="py-2.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-[#ef4444] font-bold text-xs border border-red-500/30">
+                    كيفية الشحن
+                </button>
+                <button onclick="closeSupportModal(); navigateTo('deposits');" class="py-2.5 rounded-xl red-pill-btn text-white font-bold text-xs">
+                    شحن الرصيد
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 8. CODES MANAGEMENT MODAL (ADMIN) ==================== -->
+    <div id="codes-modal" onclick="closeCodesModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div onclick="event.stopPropagation()" class="bg-[#1a090d] border border-red-500/40 rounded-3xl max-w-lg w-full p-6 shadow-2xl relative animate-fade-up max-h-[88vh] overflow-y-auto">
+            <button onclick="closeCodesModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-[#2b0d14] hover:bg-red-600 text-red-200 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="codes-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 9. ORDER REPLY MODAL (ADMIN) ==================== -->
+    <div id="reply-modal" onclick="closeReplyModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div onclick="event.stopPropagation()" class="bg-[#1a090d] border border-red-500/40 rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-fade-up space-y-4">
+            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                <i class="fa-solid fa-reply text-[#ef4444]"></i> إرسال رد مباشر للعميل
+            </h3>
+            <p id="reply-modal-info" class="text-xs text-red-200/70"></p>
+            <textarea id="reply-modal-input" rows="3" placeholder="اكتب رسالتك للعميل هنا..." class="w-full bg-[#120608] border border-red-500/25 focus:border-[#ef4444] rounded-2xl p-3 text-sm text-white outline-none"></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeReplyModal()" class="px-4 py-2 rounded-xl bg-[#260c12] text-red-200 text-xs font-bold">إلغاء</button>
+                <button onclick="confirmAdminReply()" class="px-5 py-2 rounded-xl red-pill-btn text-white text-xs font-bold">إرسال الرد</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 1. DEFAULT STORE DATA (Hierarchical Categories -> Inner Sections -> Subcats -> Items)
+        // ============================================================================
+        const DEFAULT_STORE_DATA = {
+            settings: {
+                store_name: "SULTAN",
+                welcome_message: "أهلاً بك يا {name} في متجر SULTAN للشحن الرقمي الفوري والآمن.",
+                how_to_message: "1. اضغط على زر (+ إضافة رصيد) واختر وسيلة الدفع المناسبة لك (سيرياتيل كاش، MTN، شام كاش، USDT).\n2. أدخل المبلغ وأرسل رقم العملية أو إشعار التحويل ليتم تأكيد رصيدك فوراً.\n3. تصفح الفئات واختر القسم الداخلي أو الفئة الفرعية والمنتج المطلوب وحدد الكمية.\n4. أدخل ID حسابك بدقة وأكد الخصم؛ سيصلك الكود أو يتم الشحن مباشرة وتظهر التفاصيل في قائمة (طلباتي).",
+                disabled_button_message: "عذراً، هذا القسم أو المنتج متوقف مؤقتاً للصيانة والتحديث.",
+                approve_template: "تم قبول وتنفيذ طلبك #{order_id} بنجاح. الخدمة: {category} - {item} (الكمية: {qty}). الحساب: {player_id}. الكود أو رمز العملية: {code}",
+                reject_template: "تم رفض طلبك #{order_id} ({item}). تم إعادة مبلغ ${total} إلى رصيدك تلقائياً.",
+                buttons: {
+                    store: { label: "المتجر والفئات", enabled: true },
+                    balance: { label: "رصيدي", enabled: true },
+                    deposits: { label: "طرق الإيداع", enabled: true },
+                    orders: { label: "طلباتي", enabled: true },
+                    how_to: { label: "كيفية الشحن", enabled: true }
+                }
+            },
+            exchange_rate: 15000,
+            current_user: {
+                id: "849201",
+                name: "عميل SULTAN",
+                balance: 0.00
+            },
+            // Hierarchical structure:
+            // Category (e.g. قسم الألعاب) -> inner_sections (e.g. فري فاير، ببجي موبايل) -> sub_categories (e.g. الجواهر، العضويات) -> items (products)
+            // Also keeps top-level `items` compatibility for any flat category.
+            categories: [
+                {
+                    id: "cat_games",
+                    name: "قسم الألعاب",
+                    subtitle: "فري فاير • ببجي • جواكر",
+                    icon: "fa-gamepad",
+                    badges: ["FREE FIRE", "PUBG", "JAWAKER"],
+                    items: [],
+                    inner_sections: [
+                        {
+                            id: "sec_freefire",
+                            name: "فري فاير",
+                            subtitle: "الجواهر والعضويات والباقات",
+                            icon: "fa-fire",
+                            items: [],
+                            sub_categories: [
+                                {
+                                    id: "sub_ff_gems",
+                                    name: "الجواهر",
+                                    subtitle: "شحن مباشر بالآيدي أو أكواد",
+                                    items: [
+                                        {
+                                            id: "item_ff_110",
+                                            name: "100 + 10 جوهرة فري فاير",
+                                            price: 1.10,
+                                            image: "https://placehold.co/400x240/1f070c/ef4444?text=Free+Fire+110+Gems",
+                                            active: true,
+                                            codes_only: false,
+                                            codes: [],
+                                            used_codes: []
+                                        },
+                                        {
+                                            id: "item_ff_560",
+                                            name: "530 + 53 جوهرة فري فاير",
+                                            price: 5.20,
+                                            image: "https://placehold.co/400x240/1f070c/f87171?text=Free+Fire+583+Gems",
+                                            active: true,
+                                            codes_only: true,
+                                            codes: ["FF583-9920-SLTN", "FF583-4412-SLTN"],
+                                            used_codes: []
+                                        }
+                                    ]
+                                },
+                                {
+                                    id: "sub_ff_memberships",
+                                    name: "العضويات والتصاريح",
+                                    subtitle: "أسبوعية وشهرية وبوياه باس",
+                                    items: [
+                                        {
+                                            id: "item_ff_weekly",
+                                            name: "العضوية الأسبوعية فري فاير",
+                                            price: 1.65,
+                                            image: "https://placehold.co/400x240/1f070c/dc2626?text=FF+Weekly+Member",
+                                            active: true,
+                                            codes_only: false,
+                                            codes: [],
+                                            used_codes: []
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            id: "sec_pubg",
+                            name: "ببجي موبايل",
+                            subtitle: "شدات UC والرويال باس",
+                            icon: "fa-crosshairs",
+                            items: [],
+                            sub_categories: [
+                                {
+                                    id: "sub_pubg_uc",
+                                    name: "الشدات UC",
+                                    subtitle: "شحن فوري لآيدي اللاعب",
+                                    items: [
+                                        {
+                                            id: "item_pubg_60",
+                                            name: "60 شدة UC ببجي موبايل",
+                                            price: 0.95,
+                                            image: "https://placehold.co/400x240/1f070c/ef4444?text=PUBG+60+UC",
+                                            active: true,
+                                            codes_only: false,
+                                            codes: ["PUBG-60-99182"],
+                                            used_codes: []
+                                        },
+                                        {
+                                            id: "item_pubg_325",
+                                            name: "325 شدة UC ببجي موبايل",
+                                            price: 4.75,
+                                            image: "https://placehold.co/400x240/1f070c/f87171?text=PUBG+325+UC",
+                                            active: true,
+                                            codes_only: true,
+                                            codes: ["UC325-8821-KLPQ", "UC325-9910-ZXCV"],
+                                            used_codes: []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "cat_exchange",
+                    name: "تصريف وعملات رقمية",
+                    subtitle: "سيرياتيل • MTN • USDT",
+                    icon: "fa-coins",
+                    badges: ["USDT", "SYRIATEL", "MTN"],
+                    items: [],
+                    inner_sections: [
+                        {
+                            id: "sec_crypto",
+                            name: "العملات الرقمية",
+                            subtitle: "USDT و Payeer",
+                            icon: "fa-wallet",
+                            items: [],
+                            sub_categories: [
+                                {
+                                    id: "sub_usdt",
+                                    name: "باقات USDT",
+                                    subtitle: "شبكة TRC20 / BEP20",
+                                    items: [
+                                        {
+                                            id: "item_usdt_10",
+                                            name: "رصيد 10 USDT",
+                                            price: 10.30,
+                                            image: "https://placehold.co/400x240/1f070c/ef4444?text=10+USDT",
+                                            active: true,
+                                            codes_only: false,
+                                            codes: [],
+                                            used_codes: []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "cat_ai",
+                    name: "تطبيقات الذكاء الاصطناعي",
+                    subtitle: "ChatGPT • Gemini • Claude",
+                    icon: "fa-robot",
+                    badges: ["ChatGPT", "Gemini", "Claude"],
+                    items: [],
+                    inner_sections: [
+                        {
+                            id: "sec_ai_subs",
+                            name: "الاشتراكات الشهرية",
+                            subtitle: "حسابات وتفعيلات رسمية",
+                            icon: "fa-microchip",
+                            items: [],
+                            sub_categories: [
+                                {
+                                    id: "sub_ai_plus",
+                                    name: "باقات بريميوم AI",
+                                    subtitle: "ضمان كامل المدة",
+                                    items: [
+                                        {
+                                            id: "item_chatgpt_plus",
+                                            name: "اشتراك ChatGPT Plus شهر",
+                                            price: 6.50,
+                                            image: "https://placehold.co/400x240/1f070c/ef4444?text=ChatGPT+Plus",
+                                            active: true,
+                                            codes_only: false,
+                                            codes: [],
+                                            used_codes: []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "cat_cards",
+                    name: "البطاقات الالكترونية",
+                    subtitle: "Visa • Google Play • Steam",
+                    icon: "fa-credit-card",
+                    badges: ["VISA", "GOOGLE PLAY", "STEAM"],
+                    items: [],
+                    inner_sections: [
+                        {
+                            id: "sec_gift_cards",
+                            name: "بطاقات الهدايا والفيزا",
+                            subtitle: "أكواد فورية جاهزة",
+                            icon: "fa-id-card",
+                            items: [],
+                            sub_categories: [
+                                {
+                                    id: "sub_gplay",
+                                    name: "بطاقات Google Play",
+                                    subtitle: "المتجر الأمريكي",
+                                    items: [
+                                        {
+                                            id: "item_gplay_5",
+                                            name: "بطاقة Google Play 5 دولار",
+                                            price: 5.30,
+                                            image: "https://placehold.co/400x240/1f070c/ef4444?text=Google+Play+$5",
+                                            active: true,
+                                            codes_only: true,
+                                            codes: ["GP5-US-774129", "GP5-US-902311"],
+                                            used_codes: []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "cat_premium",
+                    name: "تفعيلات بريميوم وتوثيق",
+                    subtitle: "Telegram • YouTube • Snap+",
+                    icon: "fa-crown",
+                    badges: ["Telegram", "YouTube", "Snapchat+"],
+                    items: [],
+                    inner_sections: [
+                        {
+                            id: "sec_social_prem",
+                            name: "تفعيلات الحسابات",
+                            subtitle: "تيليجرام ويوتيوب",
+                            icon: "fa-shield",
+                            items: [],
+                            sub_categories: [
+                                {
+                                    id: "sub_tg_prem",
+                                    name: "تيليجرام بريميوم",
+                                    subtitle: "تفعيل مباشر",
+                                    items: [
+                                        {
+                                            id: "item_tg_prem_3m",
+                                            name: "تيليجرام بريميوم 3 أشهر",
+                                            price: 12.00,
+                                            image: "https://placehold.co/400x240/1f070c/ef4444?text=Telegram+Premium",
+                                            active: true,
+                                            codes_only: false,
+                                            codes: [],
+                                            used_codes: []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: "cat_mobile",
+                    name: "خدمات الهاتف",
+                    subtitle: "تفعيل أرقام • IMEI • رصيد دولي",
+                    icon: "fa-mobile-screen-button",
+                    badges: ["IMEI", "SMS", "NUMBERS"],
+                    items: [],
+                    inner_sections: [
+                        {
+                            id: "sec_otp_numbers",
+                            name: "أرقام التفعيل والاستقبال",
+                            subtitle: "أرقام مؤقتة ودائمة",
+                            icon: "fa-sim-card",
+                            items: [],
+                            sub_categories: [
+                                {
+                                    id: "sub_virtual_nums",
+                                    name: "أرقام افتراضية",
+                                    subtitle: "استقبال أكواد OTP",
+                                    items: [
+                                        {
+                                            id: "item_virtual_num",
+                                            name: "رقم افتراضي لتفعيل التطبيقات",
+                                            price: 1.50,
+                                            image: "https://placehold.co/400x240/1f070c/ef4444?text=Virtual+Number",
+                                            active: true,
+                                            codes_only: false,
+                                            codes: [],
+                                            used_codes: []
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            custom_menus: [
+                {
+                    id: "menu_special",
+                    label: "معروضات وعروض SULTAN",
+                    subcategories: [
+                        {
+                            id: "sub_vip_1",
+                            name: "حسابات واشتراكات مخفضة",
+                            items: [
+                                {
+                                    id: "citem_netflix_1",
+                                    name: "حساب نتفلكس 4K شهر كامل",
+                                    price: 3.25,
+                                    image: "https://placehold.co/400x240/2b070e/ef4444?text=Netflix+4K",
+                                    active: true,
+                                    feature: "بروفايل خاص مقفل برمز مع ضمان كامل المدة"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            deposit_methods: [
+                {
+                    id: "dep_syriatel",
+                    name: "سيرياتيل كاش (Syriatel Cash)",
+                    address: "0933112233 (كود التاجر: 44812)",
+                    currency: "SYP",
+                    notes: "حول المبلغ ثم أرسل رقم العملية المكون من 10 أرقام."
+                },
+                {
+                    id: "dep_mtn",
+                    name: "MTN كاش",
+                    address: "0944556677",
+                    currency: "SYP",
+                    notes: "التحويل حصراً عبر خدمة MTN كاش."
+                },
+                {
+                    id: "dep_sham",
+                    name: "شام كاش (Sham Cash)",
+                    address: "sham_sultan_99",
+                    currency: "BOTH",
+                    notes: "متاح التحويل بالدولار أو بالليرة السورية."
+                },
+                {
+                    id: "dep_usdt",
+                    name: "USDT (TRC20 / BEP20)",
+                    address: "TQn9Y2khEsLJW1ChVWFMSMeRDow5KcbLSE",
+                    currency: "USD",
+                    notes: "يصل الرصيد فور تأكيد الشبكة."
+                }
+            ],
+            orders: [],
+            deposits: [],
+            notifications: [
+                { id: 1, text: "أهلاً بك في متجر SULTAN للشحن الرقمي الفوري والآمن.", time: "الآن", unread: true },
+                { id: 2, text: "تم تحديث أقسام الألعاب وفري فاير والجواهر بأفضل الأسعار.", time: "منذ ساعة", unread: true }
+            ]
+        };
+
+        // ============================================================================
+        // 2. STATE MANAGEMENT & LOCAL STORAGE
+        // ============================================================================
+        const STORAGE_KEY = "sultan_services_store_v3";
+        let storeData = loadStoreData();
+        let activeSlideIndex = 0;
+        let sliderInterval = null;
+        let activeReplyOrderId = null;
+
+        // Current hierarchical selection state
+        let activeCategoryId = null;
+        let activeInnerSectionId = null;
+        let activeSubCategoryId = null;
+
+        const HERO_SLIDES = [
+            {
+                title: "SULTAN للشحن الرقمي",
+                subtitle: "آمن وموثوق 100% • تسليم فوري • أفضل الأسعار • دعم متواصل 24/7",
+                badge: "SULTAN DIGITAL STORE",
+                gradient: "from-[#1a0508] via-[#450a14] to-[#1a0508]"
+            },
+            {
+                title: "أقسام منظمة وفئات متداخلة للألعاب",
+                subtitle: "قسم الألعاب -> فري فاير -> الجواهر والعضويات والمزيد",
+                badge: "تسليم فوري للأكواد والشحن",
+                gradient: "from-[#1c0609] via-[#5c0d1a] to-[#1c0609]"
+            },
+            {
+                title: "إيداع مرن بالدولار والليرة السورية",
+                subtitle: "سيرياتيل كاش • MTN كاش • شام كاش • USDT مع تحويل تلقائي فوري",
+                badge: "معاملات محمية 100%",
+                gradient: "from-[#180508] via-[#4a0b16] to-[#180508]"
+            }
+        ];
+
+        function loadStoreData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        ...DEFAULT_STORE_DATA,
+                        ...parsed,
+                        settings: { ...DEFAULT_STORE_DATA.settings, ...(parsed.settings || {}) },
+                        current_user: { ...DEFAULT_STORE_DATA.current_user, ...(parsed.current_user || {}) }
+                    };
+                }
+            } catch (e) {
+                console.error("Failed to load store data:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_STORE_DATA));
+        }
+
+        function saveStoreData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(storeData));
+                refreshHeaderAndWallet();
+            } catch (e) {
+                showToast("حدث خطأ أثناء حفظ البيانات", "error");
+            }
+        }
+
+        // Helper to resolve a product by path key: catId|secId|subId|itemId
+        function findStoreItemByPath(pathStr) {
+            const [catId, secId, subId, itemId] = (pathStr || "").split("|");
+            const cat = storeData.categories.find(c => c.id === catId);
+            if (!cat) return null;
+
+            if (secId && secId !== "none") {
+                const sec = (cat.inner_sections || []).find(s => s.id === secId);
+                if (!sec) return null;
+                if (subId && subId !== "none") {
+                    const sub = (sec.sub_categories || []).find(sc => sc.id === subId);
+                    const item = (sub?.items || []).find(i => i.id === itemId);
+                    return item ? { item, pathLabel: `${cat.name} / ${sec.name} / ${sub.name}`, containerItems: sub.items } : null;
+                }
+                const item = (sec.items || []).find(i => i.id === itemId);
+                return item ? { item, pathLabel: `${cat.name} / ${sec.name}`, containerItems: sec.items } : null;
+            }
+
+            const item = (cat.items || []).find(i => i.id === itemId);
+            return item ? { item, pathLabel: cat.name, containerItems: cat.items } : null;
+        }
+
+        // Collect all products across all hierarchy levels for search
+        function getAllStoreProducts() {
+            const list = [];
+            (storeData.categories || []).forEach(cat => {
+                (cat.items || []).forEach(item => {
+                    list.push({
+                        source: "store",
+                        pathKey: `${cat.id}|none|none|${item.id}`,
+                        pathLabel: cat.name,
+                        item
+                    });
+                });
+                (cat.inner_sections || []).forEach(sec => {
+                    (sec.items || []).forEach(item => {
+                        list.push({
+                            source: "store",
+                            pathKey: `${cat.id}|${sec.id}|none|${item.id}`,
+                            pathLabel: `${cat.name} / ${sec.name}`,
+                            item
+                        });
+                    });
+                    (sec.sub_categories || []).forEach(sub => {
+                        (sub.items || []).forEach(item => {
+                            list.push({
+                                source: "store",
+                                pathKey: `${cat.id}|${sec.id}|${sub.id}|${item.id}`,
+                                pathLabel: `${cat.name} / ${sec.name} / ${sub.name}`,
+                                item
+                            });
+                        });
+                    });
+                });
+            });
+            return list;
+        }
+
+        // ============================================================================
+        // 3. FORMATTING & UI HELPERS
+        // ============================================================================
+        function formatUSD(val) {
+            const num = Number(val || 0);
+            return (num % 1 === 0 ? num.toString() : num.toFixed(2)) + " USD";
+        }
+
+        function formatDollarSign(val) {
+            return "$" + Number(val || 0).toFixed(2);
+        }
+
+        function formatSYP(usdVal) {
+            const syp = Math.round(Number(usdVal || 0) * Number(storeData.exchange_rate || 15000));
+            return syp.toLocaleString("en-US") + " ل.س";
+        }
+
+        function nowTimeStr() {
+            const d = new Date();
+            return d.toLocaleDateString("ar-EG") + " " + d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+        }
+
+        function showToast(msg, type = "info") {
+            const container = document.getElementById("toast-container");
+            const el = document.createElement("div");
+            const styles = {
+                success: "bg-[#092419]/95 border-emerald-500/60 text-emerald-200",
+                error: "bg-[#2e0910]/95 border-red-500/60 text-red-100",
+                warning: "bg-[#2b1a07]/95 border-amber-500/60 text-amber-200",
+                info: "bg-[#24090e]/95 border-[#ef4444]/60 text-red-100"
+            };
+            const icons = {
+                success: "fa-circle-check text-emerald-400",
+                error: "fa-circle-exclamation text-red-400",
+                warning: "fa-triangle-exclamation text-amber-400",
+                info: "fa-circle-info text-[#ef4444]"
+            };
+            el.className = `pointer-events-auto border ${styles[type] || styles.info} px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold animate-fade-up backdrop-blur-md`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span class="flex-1">${msg}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.25s ease";
+                setTimeout(() => el.remove(), 250);
+            }, 3400);
+        }
+
+        function copyToClipboard(text, label = "النص") {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(`تم نسخ ${label} بنجاح.`, "success");
+        }
+
+        function pushNotification(text) {
+            storeData.notifications.unshift({
+                id: Date.now(),
+                text,
+                time: nowTimeStr(),
+                unread: true
+            });
+            if (storeData.notifications.length > 25) storeData.notifications.pop();
+            saveStoreData();
+        }
+
+        // ============================================================================
+        // 4. HEADER, DRAWER & HERO SLIDER RENDERING
+        // ============================================================================
+        function refreshHeaderAndWallet() {
+            const s = storeData.settings;
+            const u = storeData.current_user;
+
+            document.getElementById("header-store-title").textContent = s.store_name;
+            document.getElementById("drawer-store-name").textContent = s.store_name;
+            document.title = s.store_name + " | متجر الشحن والخدمات الرقمية";
+
+            document.getElementById("wallet-balance-usd").textContent = formatUSD(u.balance);
+            document.getElementById("wallet-balance-syp").textContent = formatSYP(u.balance);
+            document.getElementById("wallet-user-id").textContent = u.id;
+            document.getElementById("drawer-user-id").textContent = u.id;
+
+            const supportRate = document.getElementById("support-rate-val");
+            const supportUid = document.getElementById("support-uid-val");
+            if (supportRate) supportRate.textContent = Number(storeData.exchange_rate).toLocaleString("en-US");
+            if (supportUid) supportUid.textContent = u.id;
+
+            const unreadCount = (storeData.notifications || []).filter(n => n.unread).length;
+            const badge = document.getElementById("notif-badge");
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 9 ? "+9" : unreadCount;
+                badge.classList.remove("hidden");
+            } else {
+                badge.classList.add("hidden");
+            }
+
+            const pendingCount = (storeData.orders || []).filter(o => o.status === "pending").length +
+                                 (storeData.deposits || []).filter(d => d.status === "pending").length;
+            const drawerBadge = document.getElementById("drawer-admin-badge");
+            if (drawerBadge) drawerBadge.textContent = pendingCount;
+        }
+
+        function renderHeroSlider() {
+            const container = document.getElementById("hero-slides-container");
+            const dots = document.getElementById("hero-dots");
+            const slide = HERO_SLIDES[activeSlideIndex];
+
+            container.innerHTML = `
+                <div class="w-full h-full bg-gradient-to-r ${slide.gradient} p-4 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#ef4444_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    <div class="absolute -left-10 -bottom-10 w-44 h-44 rounded-full bg-[#ef4444]/20 blur-2xl"></div>
+                    <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-red-500/15 blur-2xl"></div>
+
+                    <div class="relative z-10 flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#ef4444]/20 border border-[#ef4444]/40 text-red-200 text-[10px] sm:text-xs font-mono font-bold">
+                            ${slide.badge}
+                        </span>
+                        <span class="text-[11px] text-red-200 font-bold">
+                            1$ = ${Number(storeData.exchange_rate).toLocaleString("en-US")} ل.س
+                        </span>
+                    </div>
+
+                    <div class="relative z-10 my-auto">
+                        <h2 class="text-base sm:text-2xl font-black text-white drop-shadow mb-1">${slide.title}</h2>
+                        <p class="text-[11px] sm:text-sm text-red-100/85 font-medium line-clamp-2">${slide.subtitle}</p>
+                    </div>
+                </div>
+            `;
+
+            dots.innerHTML = HERO_SLIDES.map((_, idx) => {
+                const isActive = idx === activeSlideIndex;
+                return `<button onclick="setHeroSlide(${idx})" class="h-2 rounded-full transition-all ${isActive ? 'w-6 bg-[#ef4444]' : 'w-2 bg-red-200/40 hover:bg-red-200/70'}"></button>`;
+            }).join("");
+        }
+
+        function setHeroSlide(idx) {
+            activeSlideIndex = idx;
+            renderHeroSlider();
+        }
+
+        function startHeroAutoPlay() {
+            if (sliderInterval) clearInterval(sliderInterval);
+            sliderInterval = setInterval(() => {
+                activeSlideIndex = (activeSlideIndex + 1) % HERO_SLIDES.length;
+                renderHeroSlider();
+            }, 4500);
+        }
+
+        // Slide-over Drawer
+        function openDrawer() {
+            const s = storeData.settings;
+            const welcomeText = s.welcome_message.replace(/{name}/g, storeData.current_user.name);
+            document.getElementById("drawer-welcome-msg").textContent = welcomeText;
+
+            const btns = s.buttons;
+            const items = [
+                { key: "home", route: "home", label: btns.store?.label || "المتجر والفئات", enabled: btns.store?.enabled ?? true },
+                { key: "balance", route: "balance", label: btns.balance?.label || "رصيدي", enabled: btns.balance?.enabled ?? true },
+                { key: "deposits", route: "deposits", label: btns.deposits?.label || "طرق الإيداع", enabled: btns.deposits?.enabled ?? true },
+                { key: "orders", route: "orders", label: btns.orders?.label || "طلباتي", enabled: btns.orders?.enabled ?? true },
+                { key: "howto", route: "howto", label: btns.how_to?.label || "كيفية الشحن", enabled: btns.how_to?.enabled ?? true }
+            ];
+
+            let navHtml = items.map(it => `
+                <button onclick="handleDrawerNav('${it.route}', ${it.enabled})" class="w-full text-right px-3.5 py-3 rounded-xl bg-[#1e090e]/90 hover:bg-[#2c0d15] border border-red-500/20 text-sm font-bold text-red-50 flex items-center justify-between transition ${!it.enabled ? 'opacity-50' : ''}">
+                    <span>${it.label}</span>
+                    ${!it.enabled ? '<span class="text-[10px] bg-red-500/25 text-red-300 px-2 py-0.5 rounded">متوقف</span>' : '<i class="fa-solid fa-chevron-left text-xs text-red-400/70"></i>'}
+                </button>
+            `).join("");
+
+            (storeData.custom_menus || []).forEach(menu => {
+                navHtml += `
+                    <button onclick="openCustomMenu('${menu.id}'); closeDrawer();" class="w-full text-right px-3.5 py-3 rounded-xl bg-red-900/30 hover:bg-red-900/50 border border-red-400/35 text-sm font-bold text-red-200 flex items-center justify-between transition">
+                        <span>${menu.label}</span>
+                        <i class="fa-solid fa-chevron-left text-xs"></i>
+                    </button>
+                `;
+            });
+
+            document.getElementById("drawer-nav-links").innerHTML = navHtml;
+            document.getElementById("nav-drawer-backdrop").classList.remove("hidden");
+        }
+
+        function closeDrawer() {
+            document.getElementById("nav-drawer-backdrop").classList.add("hidden");
+        }
+
+        function handleDrawerNav(route, enabled) {
+            if (!enabled) {
+                showToast(storeData.settings.disabled_button_message, "warning");
+                return;
+            }
+            closeDrawer();
+            navigateTo(route);
+        }
+
+        // Notifications Popover
+        function toggleNotificationsPopover() {
+            const pop = document.getElementById("notif-popover");
+            pop.classList.toggle("hidden");
+            if (!pop.classList.contains("hidden")) {
+                renderNotificationsList();
+            }
+        }
+
+        function renderNotificationsList() {
+            const list = document.getElementById("notif-list");
+            const notifs = storeData.notifications || [];
+            if (notifs.length === 0) {
+                list.innerHTML = `<p class="text-center text-red-200/60 py-4">لا توجد إشعارات حالياً.</p>`;
+                return;
+            }
+            list.innerHTML = notifs.map(n => `
+                <div class="p-2.5 rounded-xl border ${n.unread ? 'bg-red-950/60 border-red-500/35' : 'bg-[#120608] border-red-950'}">
+                    <p class="text-red-50 leading-relaxed">${n.text}</p>
+                    <span class="text-[10px] text-red-300/60 block mt-1">${n.time}</span>
+                </div>
+            `).join("");
+        }
+
+        function markAllNotifsRead() {
+            (storeData.notifications || []).forEach(n => n.unread = false);
+            saveStoreData();
+            renderNotificationsList();
+        }
+
+        // ============================================================================
+        // 5. NAVIGATION ROUTER
+        // ============================================================================
+        function hideAllViews() {
+            ["home", "category-products", "custom-menu", "balance", "deposits", "orders", "howto", "admin"].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add("hidden");
+            });
+        }
+
+        function navigateTo(viewName) {
+            const btnMap = { balance: "balance", deposits: "deposits", orders: "orders", howto: "how_to" };
+            if (btnMap[viewName] && storeData.settings.buttons[btnMap[viewName]] && !storeData.settings.buttons[btnMap[viewName]].enabled) {
+                showToast(storeData.settings.disabled_button_message, "warning");
+                return;
+            }
+
+            hideAllViews();
+            document.getElementById("notif-popover").classList.add("hidden");
+
+            const topUtility = document.getElementById("top-utility-section");
+            if (viewName === "admin") {
+                topUtility.classList.add("hidden");
+            } else {
+                topUtility.classList.remove("hidden");
+            }
+
+            const target = document.getElementById(`view-${viewName}`);
+            target.classList.remove("hidden");
+
+            if (viewName === "home") renderHomeCategories();
+            else if (viewName === "balance") renderBalanceView();
+            else if (viewName === "deposits") renderDepositsView();
+            else if (viewName === "orders") renderOrdersView();
+            else if (viewName === "howto") renderHowToView();
+            else if (viewName === "admin") renderAdminView("orders");
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // 6. HOME CATEGORIES & REAL-TIME SEARCH
+        // ============================================================================
+        function renderHomeCategories() {
+            const grid = document.getElementById("categories-grid");
+            const cats = storeData.categories || [];
+
+            if (cats.length === 0) {
+                grid.innerHTML = `<div class="col-span-full glass-crimson rounded-2xl p-8 text-center text-red-200/70 text-sm">لا توجد فئات مضافة حالياً.</div>`;
+            } else {
+                grid.innerHTML = cats.map(cat => {
+                    const badgesHtml = (cat.badges || []).slice(0, 3).map(b =>
+                        `<span class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-red-500/15 border border-red-400/30 text-red-200 font-mono">${b}</span>`
+                    ).join("");
+                    const secCount = (cat.inner_sections || []).length;
+                    const subInfo = secCount > 0 ? `${secCount} أقسام داخلية` : `${(cat.items || []).length} خدمات`;
+
+                    return `
+                        <div onclick="openCategory('${cat.id}')" class="category-neon-card rounded-2xl p-3.5 sm:p-5 cursor-pointer flex items-center justify-between gap-2.5 min-h-[104px] sm:min-h-[124px]">
+                            <div class="relative z-10 flex-1 space-y-1.5">
+                                <h3 class="text-sm sm:text-lg font-black text-white leading-snug drop-shadow">
+                                    ${cat.name}
+                                </h3>
+                                <p class="text-[10px] sm:text-xs text-red-200/80 line-clamp-1">${cat.subtitle || subInfo}</p>
+                                <div class="flex flex-wrap gap-1 pt-0.5">${badgesHtml}</div>
+                            </div>
+
+                            <div class="relative z-10 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-[#ef4444]/25 to-[#991b1b]/15 border border-[#ef4444]/40 flex items-center justify-center text-[#ef4444] text-xl sm:text-3xl shadow-inner shrink-0">
+                                <i class="fa-solid ${cat.icon || 'fa-layer-group'} drop-shadow-[0_0_8px_rgba(239,68,68,0.75)]"></i>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            const cMenus = storeData.custom_menus || [];
+            const cWrapper = document.getElementById("home-custom-menus-wrapper");
+            const cGrid = document.getElementById("home-custom-menus-grid");
+            if (cMenus.length > 0) {
+                cWrapper.classList.remove("hidden");
+                cGrid.innerHTML = cMenus.map(m => `
+                    <div onclick="openCustomMenu('${m.id}')" class="category-neon-card rounded-2xl p-4 cursor-pointer flex items-center justify-between border-red-400/35">
+                        <div>
+                            <h4 class="text-sm sm:text-base font-extrabold text-red-200">${m.label}</h4>
+                            <span class="text-[11px] text-red-200/65">${(m.subcategories || []).length} أقسام فرعية</span>
+                        </div>
+                        <div class="w-11 h-11 rounded-xl bg-red-500/15 border border-red-400/35 flex items-center justify-center text-[#ef4444] text-lg">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                    </div>
+                `).join("");
+            } else {
+                cWrapper.classList.add("hidden");
+            }
+        }
+
+        function handleSearchInput(query) {
+            const q = query.trim().toLowerCase();
+            const searchSec = document.getElementById("search-results-section");
+            const catsSec = document.getElementById("categories-section");
+            const grid = document.getElementById("search-results-grid");
+
+            if (!q) {
+                searchSec.classList.add("hidden");
+                catsSec.classList.remove("hidden");
+                return;
+            }
+
+            if (document.getElementById("view-home").classList.contains("hidden")) {
+                navigateTo("home");
+            }
+
+            searchSec.classList.remove("hidden");
+            catsSec.classList.add("hidden");
+
+            const allProducts = getAllStoreProducts();
+            const matches = allProducts.filter(entry =>
+                entry.item.name.toLowerCase().includes(q) || entry.pathLabel.toLowerCase().includes(q)
+            );
+
+            if (matches.length === 0) {
+                grid.innerHTML = `<div class="col-span-full glass-crimson rounded-2xl p-6 text-center text-red-200/70 text-sm">لا توجد نتائج مطابقة لـ "${query}"</div>`;
+                return;
+            }
+
+            grid.innerHTML = matches.map(m => renderProductCardHTML(m.source, m.pathKey, m.pathLabel, m.item)).join("");
+        }
+
+        function clearSearch() {
+            document.getElementById("global-search-input").value = "";
+            handleSearchInput("");
+        }
+
+        function showAllCategoriesModal() {
+            clearSearch();
+            document.getElementById("categories-section").scrollIntoView({ behavior: "smooth" });
+            showToast("يتم عرض جميع الفئات المتاحة في متجر SULTAN.", "info");
+        }
+
+        // ============================================================================
+        // 7. HIERARCHICAL CATEGORY EXPLORER & PURCHASE FLOW
+        // ============================================================================
+        function openCategory(catId, innerSecId = null, subCatId = null) {
+            activeCategoryId = catId;
+            activeInnerSectionId = innerSecId;
+            activeSubCategoryId = subCatId;
+
+            const cat = storeData.categories.find(c => c.id === catId);
+            if (!cat) return;
+
+            hideAllViews();
+            const view = document.getElementById("view-category-products");
+            view.classList.remove("hidden");
+
+            const innerSections = cat.inner_sections || [];
+
+            // Level 1: Main Category view showing Inner Sections (e.g. فري فاير، ببجي) + direct items if any
+            if (!activeInnerSectionId) {
+                let backAction = `navigateTo('home')`;
+                let breadcrumb = `<span class="text-white font-extrabold">${cat.name}</span>`;
+
+                const sectionsHtml = innerSections.length > 0 ? `
+                    <div class="space-y-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-red-200">الأقسام الداخلية داخل ${cat.name}</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            ${innerSections.map(sec => {
+                                const subCount = (sec.sub_categories || []).length;
+                                return `
+                                    <div onclick="openCategory('${cat.id}', '${sec.id}', null)" class="category-neon-card rounded-2xl p-4 cursor-pointer flex items-center justify-between gap-3">
+                                        <div>
+                                            <h4 class="text-base font-black text-white">${sec.name}</h4>
+                                            <p class="text-xs text-red-200/75 mt-0.5">${sec.subtitle || `${subCount} أقسام فرعية`}</p>
+                                        </div>
+                                        <div class="w-11 h-11 rounded-xl bg-red-500/20 border border-red-400/35 flex items-center justify-center text-[#ef4444] text-lg shrink-0">
+                                            <i class="fa-solid ${sec.icon || 'fa-folder-open'}"></i>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                ` : "";
+
+                const directItems = cat.items || [];
+                const directItemsHtml = directItems.length > 0 ? `
+                    <div class="space-y-3 pt-2">
+                        <h3 class="text-sm sm:text-base font-extrabold text-red-200">المنتجات المباشرة</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${directItems.map(it => renderProductCardHTML("store", `${cat.id}|none|none|${it.id}`, cat.name, it)).join("")}
+                        </div>
+                    </div>
+                ` : "";
+
+                const emptyState = (innerSections.length === 0 && directItems.length === 0)
+                    ? `<div class="glass-crimson rounded-2xl p-8 text-center text-red-200/70 text-sm">لا توجد أقسام أو منتجات داخل هذه الفئة حالياً.</div>`
+                    : "";
+
+                view.innerHTML = renderExplorerHeader(breadcrumb, cat.subtitle || "اختر القسم الداخلي", backAction) + sectionsHtml + directItemsHtml + emptyState;
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            // Level 2: Inside an Inner Section (e.g. فري فاير) -> shows Sub-Categories (e.g. الجواهر، العضويات)
+            const sec = innerSections.find(s => s.id === activeInnerSectionId);
+            if (!sec) {
+                openCategory(catId, null, null);
+                return;
+            }
+
+            const subCats = sec.sub_categories || [];
+
+            if (!activeSubCategoryId) {
+                const breadcrumb = `
+                    <button onclick="openCategory('${cat.id}', null, null)" class="text-red-300 hover:underline">${cat.name}</button>
+                    <i class="fa-solid fa-chevron-left text-[10px] text-red-400 mx-1"></i>
+                    <span class="text-white font-extrabold">${sec.name}</span>
+                `;
+
+                // If there are sub-categories, render them as selectable cards; also render any items directly under inner section
+                const subCatsHtml = subCats.length > 0 ? `
+                    <div class="space-y-3">
+                        <h3 class="text-sm sm:text-base font-extrabold text-red-200">الفئات الفرعية داخل ${sec.name}</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                            ${subCats.map(sub => `
+                                <div onclick="openCategory('${cat.id}', '${sec.id}', '${sub.id}')" class="category-neon-card rounded-2xl p-4 cursor-pointer flex flex-col justify-between gap-2 min-h-[96px]">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="text-sm sm:text-base font-black text-white">${sub.name}</h4>
+                                        <i class="fa-solid fa-arrow-left text-xs text-[#ef4444]"></i>
+                                    </div>
+                                    <p class="text-[11px] text-red-200/75">${sub.subtitle || `${(sub.items || []).length} منتجات`}</p>
+                                </div>
+                            `).join("")}
+                        </div>
+                    </div>
+                ` : "";
+
+                const secDirectItems = (sec.items || []).length > 0 ? `
+                    <div class="space-y-3 pt-2">
+                        <h3 class="text-sm sm:text-base font-extrabold text-red-200">منتجات ${sec.name}</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${sec.items.map(it => renderProductCardHTML("store", `${cat.id}|${sec.id}|none|${it.id}`, `${cat.name} / ${sec.name}`, it)).join("")}
+                        </div>
+                    </div>
+                ` : "";
+
+                const emptySub = (subCats.length === 0 && (sec.items || []).length === 0)
+                    ? `<div class="glass-crimson rounded-2xl p-8 text-center text-red-200/70 text-sm">لا توجد فئات فرعية أو منتجات في ${sec.name} حالياً.</div>`
+                    : "";
+
+                view.innerHTML = renderExplorerHeader(breadcrumb, sec.subtitle || "اختر الفئة الفرعية", `openCategory('${cat.id}', null, null)`) + subCatsHtml + secDirectItems + emptySub;
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                return;
+            }
+
+            // Level 3: Inside a Sub-Category (e.g. الجواهر) -> shows Products
+            const sub = subCats.find(sc => sc.id === activeSubCategoryId);
+            if (!sub) {
+                openCategory(catId, activeInnerSectionId, null);
+                return;
+            }
+
+            const breadcrumb = `
+                <button onclick="openCategory('${cat.id}', null, null)" class="text-red-300 hover:underline">${cat.name}</button>
+                <i class="fa-solid fa-chevron-left text-[10px] text-red-400 mx-1"></i>
+                <button onclick="openCategory('${cat.id}', '${sec.id}', null)" class="text-red-300 hover:underline">${sec.name}</button>
+                <i class="fa-solid fa-chevron-left text-[10px] text-red-400 mx-1"></i>
+                <span class="text-white font-extrabold">${sub.name}</span>
+            `;
+
+            const products = sub.items || [];
+            const productsGrid = products.length > 0
+                ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${products.map(it => renderProductCardHTML("store", `${cat.id}|${sec.id}|${sub.id}|${it.id}`, `${cat.name} / ${sec.name} / ${sub.name}`, it)).join("")}</div>`
+                : `<div class="glass-crimson rounded-2xl p-8 text-center text-red-200/70 text-sm">لا توجد منتجات مضافة في ${sub.name} حالياً.</div>`;
+
+            view.innerHTML = renderExplorerHeader(breadcrumb, sub.subtitle || "اختر الباقة المطلوبة للشحن", `openCategory('${cat.id}', '${sec.id}', null)`) + productsGrid;
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function renderExplorerHeader(breadcrumbHtml, subtitleText, backOnClickStr) {
+            return `
+                <div class="flex items-center justify-between gap-2 bg-[#1b090d] border border-red-500/25 rounded-2xl p-3.5">
+                    <div>
+                        <div class="text-sm sm:text-base flex flex-wrap items-center gap-1">${breadcrumbHtml}</div>
+                        <p class="text-[11px] text-red-200/70 mt-0.5">${subtitleText}</p>
+                    </div>
+                    <button onclick="${backOnClickStr}" class="px-3.5 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-[#ef4444] text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                        <span>رجوع</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderProductCardHTML(sourceType, pathKey, parentLabel, item) {
+            const codesCount = (item.codes || []).length;
+            const outOfStock = item.codes_only && codesCount === 0;
+            const available = item.active && !outOfStock;
+
+            let badge = "";
+            if (!item.active) {
+                badge = `<span class="bg-red-500/25 text-red-300 border border-red-500/40 text-[11px] font-bold px-2.5 py-0.5 rounded-lg">متوقف</span>`;
+            } else if (outOfStock) {
+                badge = `<span class="bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-bold px-2.5 py-0.5 rounded-lg">نفدت الأكواد</span>`;
+            } else if (item.codes_only) {
+                badge = `<span class="bg-rose-500/20 text-rose-200 border border-rose-400/35 text-[11px] font-bold px-2.5 py-0.5 rounded-lg">تسليم فوري (${codesCount})</span>`;
+            } else {
+                badge = `<span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold px-2.5 py-0.5 rounded-lg">متوفر</span>`;
+            }
+
+            return `
+                <div class="glass-crimson rounded-2xl overflow-hidden flex flex-col justify-between hover:border-[#ef4444]/55 transition ${!available ? 'opacity-75' : ''}">
+                    <div>
+                        <div class="relative h-36 bg-[#120608]">
+                            <img src="${item.image}" onerror="this.src='https://placehold.co/400x240/1f070c/ef4444?text=SULTAN'" alt="${item.name}" class="w-full h-full object-cover">
+                            <div class="absolute top-2.5 right-2.5">${badge}</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-[11px] text-[#ef4444] font-semibold mb-0.5">${parentLabel}</div>
+                            <h3 class="text-base font-extrabold text-white mb-2">${item.name}</h3>
+                            ${item.feature ? `<p class="text-[11px] text-red-200 bg-red-500/10 border border-red-500/25 rounded-lg px-2.5 py-1.5 mb-2.5">${item.feature}</p>` : ''}
+                            <div class="flex items-center justify-between bg-[#120608] px-3 py-2 rounded-xl border border-red-500/20">
+                                <span class="text-base font-black text-emerald-400">${formatDollarSign(item.price)}</span>
+                                <span class="text-xs font-bold text-red-200">${formatSYP(item.price)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4">
+                        <button onclick="openPurchaseModal('${sourceType}', '${pathKey}', '${item.id}')" class="w-full py-2.5 rounded-xl font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2 ${
+                            available ? 'red-pill-btn text-white' : 'bg-[#260c12] text-red-200/50'
+                        }">
+                            <i class="fa-solid ${available ? 'fa-cart-shopping' : 'fa-ban'}"></i>
+                            <span>${available ? 'شراء الآن' : 'غير متاح حالياً'}</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function openCustomMenu(menuId) {
+            const menu = (storeData.custom_menus || []).find(m => m.id === menuId);
+            if (!menu) return;
+
+            hideAllViews();
+            const view = document.getElementById("view-custom-menu");
+            view.classList.remove("hidden");
+
+            const subsHtml = (menu.subcategories || []).map(sub => {
+                const itemsGrid = (sub.items || []).map(it =>
+                    renderProductCardHTML("custom", `${menu.id}:${sub.id}:${it.id}`, `${menu.label} - ${sub.name}`, it)
+                ).join("");
+                return `
+                    <div class="space-y-3">
+                        <h3 class="text-base font-extrabold text-red-200 border-r-4 border-[#ef4444] pr-2.5">${sub.name}</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${itemsGrid || '<p class="text-xs text-red-200/60">لا توجد عناصر في هذا القسم الفرعي.</p>'}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            view.innerHTML = `
+                <div class="flex items-center justify-between bg-[#1b090d] border border-red-500/30 rounded-2xl p-3.5">
+                    <h2 class="text-base sm:text-lg font-extrabold text-white">${menu.label}</h2>
+                    <button onclick="navigateTo('home')" class="px-3.5 py-2 rounded-xl bg-red-500/20 text-[#ef4444] text-xs font-bold">رجوع للرئيسية</button>
+                </div>
+                <div class="space-y-6">${subsHtml || '<p class="text-red-200/60 text-sm text-center py-6">القائمة فارغة حالياً.</p>'}</div>
+            `;
+        }
+
+        // Purchase Flow Modal
+        function openPurchaseModal(sourceType, pathKey, itemId) {
+            let item = null;
+            let categoryName = "";
+
+            if (sourceType === "store") {
+                const resolved = findStoreItemByPath(pathKey);
+                if (!resolved) return;
+                item = resolved.item;
+                categoryName = resolved.pathLabel;
+            } else {
+                const [menuId, subId] = pathKey.split(":");
+                const menu = storeData.custom_menus.find(m => m.id === menuId);
+                const sub = menu?.subcategories.find(s => s.id === subId);
+                categoryName = `${menu?.label || ""} / ${sub?.name || ""}`;
+                item = sub?.items.find(i => i.id === itemId);
+            }
+
+            if (!item) return;
+            if (!item.active) {
+                showToast(storeData.settings.disabled_button_message, "warning");
+                return;
+            }
+            const codesStock = (item.codes || []).length;
+            if (item.codes_only && codesStock === 0) {
+                showToast("عذراً، نفدت الأكواد الجاهزة لهذا المنتج حالياً.", "error");
+                return;
+            }
+
+            const maxQty = item.codes_only ? codesStock : 50;
+            const content = document.getElementById("purchase-modal-content");
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/80x80/1f070c/ef4444?text=SULTAN'" class="w-16 h-16 rounded-2xl object-cover border border-red-500/35">
+                        <div>
+                            <span class="text-[11px] text-[#ef4444] font-bold">${categoryName}</span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white">${item.name}</h3>
+                            <span class="text-xs text-emerald-400 font-bold">السعر: ${formatDollarSign(item.price)} (${formatSYP(item.price)})</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-red-100 mb-1">1. حدد الكمية المطلوبة ${item.codes_only ? `(المتوفر: ${maxQty})` : ''}</label>
+                            <input type="number" id="modal-buy-qty" value="1" min="1" max="${maxQty}" oninput="updateModalTotal(${item.price}, ${maxQty})" class="w-full bg-[#1b090d] border border-red-500/25 focus:border-[#ef4444] rounded-xl p-2.5 text-sm text-white font-bold outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-red-100 mb-1">2. ID الحساب / رقم اللاعب المراد شحنه</label>
+                            <input type="text" id="modal-player-id" placeholder="أدخل ID اللاعب أو الحساب بدقة..." class="w-full bg-[#1b090d] border border-red-500/25 focus:border-[#ef4444] rounded-xl p-2.5 text-sm text-white font-mono outline-none">
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-2xl bg-red-950/50 border border-[#ef4444]/35 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] text-red-200/70 block">الإجمالي للخصم</span>
+                            <span id="modal-total-usd" class="text-lg font-black text-emerald-400">${formatDollarSign(item.price)}</span>
+                            <span id="modal-total-syp" class="text-[11px] text-red-200 block">${formatSYP(item.price)}</span>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-[11px] text-red-200/70 block">رصيدك المتاح</span>
+                            <span class="text-sm font-extrabold text-white">${formatDollarSign(storeData.current_user.balance)}</span>
+                        </div>
+                    </div>
+
+                    <button onclick="executeConfirmDeduction('${sourceType}', '${pathKey}', '${item.id}')" class="w-full py-3.5 rounded-2xl red-pill-btn text-white font-extrabold text-sm flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-check-circle"></i>
+                        <span>موافقة الخصم وتأكيد الطلب</span>
+                    </button>
+                </div>
+            `;
+
+            const modal = document.getElementById("purchase-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function updateModalTotal(unitPrice, maxQty) {
+            const qtyInput = document.getElementById("modal-buy-qty");
+            let qty = parseInt(qtyInput.value) || 1;
+            if (qty < 1) qty = 1;
+            if (qty > maxQty) {
+                qty = maxQty;
+                qtyInput.value = maxQty;
+            }
+            const tot = unitPrice * qty;
+            document.getElementById("modal-total-usd").textContent = formatDollarSign(tot);
+            document.getElementById("modal-total-syp").textContent = formatSYP(tot);
+        }
+
+        function closePurchaseModal() {
+            const modal = document.getElementById("purchase-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function executeConfirmDeduction(sourceType, pathKey, itemId) {
+            let item = null;
+            let categoryName = "";
+
+            if (sourceType === "store") {
+                const resolved = findStoreItemByPath(pathKey);
+                if (!resolved) return;
+                item = resolved.item;
+                categoryName = resolved.pathLabel;
+            } else {
+                const [menuId, subId] = pathKey.split(":");
+                const menu = storeData.custom_menus.find(m => m.id === menuId);
+                const sub = menu.subcategories.find(s => s.id === subId);
+                categoryName = `${menu.label} - ${sub.name}`;
+                item = sub.items.find(i => i.id === itemId);
+            }
+
+            const qty = parseInt(document.getElementById("modal-buy-qty").value) || 1;
+            const playerId = document.getElementById("modal-player-id").value.trim();
+
+            if (!playerId) {
+                showToast("يرجى إدخال ID الحساب المراد شحنه أولاً.", "error");
+                return;
+            }
+
+            const total = Number((item.price * qty).toFixed(2));
+            if (storeData.current_user.balance < total) {
+                showToast(`رصيدك غير كافٍ (${formatDollarSign(storeData.current_user.balance)}). يرجى إضافة رصيد أولاً.`, "error");
+                return;
+            }
+
+            storeData.current_user.balance = Number((storeData.current_user.balance - total).toFixed(2));
+            const orderId = Math.floor(1000 + Math.random() * 8999);
+
+            storeData.orders.unshift({
+                id: orderId,
+                user_id: storeData.current_user.id,
+                source_type: sourceType,
+                parent_id: pathKey,
+                item_id: item.id,
+                category: categoryName,
+                item: item.name,
+                qty,
+                total,
+                player_id: playerId,
+                status: "pending",
+                code: null,
+                admin_reply: null,
+                date: nowTimeStr()
+            });
+
+            pushNotification(`تم استلام طلبك #${orderId} (${item.name} × ${qty}) وخصم ${formatDollarSign(total)}.`);
+            saveStoreData();
+            closePurchaseModal();
+            showToast(`تم خصم ${formatDollarSign(total)} وإرسال طلبك #${orderId} للتنفيذ.`, "success");
+            navigateTo("orders");
+        }
+
+        // ============================================================================
+        // 8. USER SECONDARY VIEWS (Balance, Deposits, Orders, How-To)
+        // ============================================================================
+        function renderBalanceView() {
+            const u = storeData.current_user;
+            const view = document.getElementById("view-balance");
+            view.innerHTML = `
+                <div class="glass-crimson rounded-3xl p-6 space-y-5">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-wallet text-[#ef4444]"></i> محفظتي ورصيدي
+                        </h2>
+                        <button onclick="navigateTo('home')" class="text-xs text-[#ef4444] font-bold">العودة للمتجر</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20">
+                            <span class="text-xs text-red-200/70 block mb-1">الرصيد بالدولار</span>
+                            <span class="text-2xl font-black text-emerald-400">${formatDollarSign(u.balance)}</span>
+                        </div>
+                        <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20">
+                            <span class="text-xs text-red-200/70 block mb-1">المعادل بالليرة السورية الجديدة</span>
+                            <span class="text-xl font-extrabold text-red-200">${formatSYP(u.balance)}</span>
+                        </div>
+                        <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-red-200/70 block mb-1">رقم الآيدي الخاص بك</span>
+                                <span class="text-lg font-mono font-bold text-white">${u.id}</span>
+                            </div>
+                            <button onclick="copyToClipboard('${u.id}', 'الآيدي')" class="px-3 py-2 rounded-xl bg-red-500/20 text-[#ef4444] text-xs font-bold">نسخ</button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-red-950/40 p-3.5 rounded-2xl border border-red-500/20 text-xs">
+                        <span class="text-red-100">سعر الصرف المعتمد حالياً في متجر ${storeData.settings.store_name}:</span>
+                        <strong class="text-[#ef4444] text-sm">1 USD = ${Number(storeData.exchange_rate).toLocaleString("en-US")} ل.س</strong>
+                    </div>
+
+                    <button onclick="navigateTo('deposits')" class="w-full py-3.5 rounded-2xl red-pill-btn text-white font-extrabold text-sm">
+                        + شحن رصيد المحفظة الآن
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderDepositsView() {
+            const methods = storeData.deposit_methods || [];
+            const methodsCards = methods.map(m => `
+                <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-white text-sm">${m.name}</h4>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-red-500/20 text-red-200 font-bold">${m.currency === 'BOTH' ? 'USD / SYP' : m.currency}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2 bg-[#1b090d] p-2.5 rounded-xl border border-red-950">
+                        <code class="text-xs text-red-200 font-mono break-all">${m.address}</code>
+                        <button onclick="copyToClipboard('${m.address.replace(/'/g, "\\'")}', 'عنوان التحويل')" class="px-2.5 py-1 rounded-lg bg-[#ef4444]/20 text-[#ef4444] text-xs font-bold shrink-0">نسخ</button>
+                    </div>
+                    ${m.notes ? `<p class="text-[11px] text-red-200/65">${m.notes}</p>` : ''}
+                </div>
+            `).join("");
+
+            const optionsHtml = methods.map(m => `<option value="${m.id}">${m.name}</option>`).join("");
+
+            const view = document.getElementById("view-deposits");
+            view.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 glass-crimson rounded-3xl p-5 space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white">وسائل الإيداع المتاحة</h2>
+                            <button onclick="navigateTo('home')" class="text-xs text-[#ef4444] font-bold">رجوع</button>
+                        </div>
+                        <div class="space-y-3">${methodsCards}</div>
+                    </div>
+
+                    <div class="lg:col-span-5 glass-crimson rounded-3xl p-5 border border-[#ef4444]/30">
+                        <h3 class="text-base font-extrabold text-white mb-3.5">تأكيد عملية إيداع</h3>
+                        <form onsubmit="submitUserDeposit(event)" class="space-y-3.5">
+                            <div>
+                                <label class="block text-xs text-red-100 mb-1">وسيلة التحويل</label>
+                                <select id="user-dep-method" class="w-full bg-[#120608] border border-red-500/25 rounded-xl p-2.5 text-sm text-white outline-none">${optionsHtml}</select>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <div>
+                                    <label class="block text-xs text-red-100 mb-1">العملة</label>
+                                    <select id="user-dep-curr" onchange="calcDepositPreview()" class="w-full bg-[#120608] border border-red-500/25 rounded-xl p-2.5 text-sm text-white outline-none">
+                                        <option value="SYP">ليرة سورية (SYP)</option>
+                                        <option value="USD">دولار (USD)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs text-red-100 mb-1">المبلغ المحوّل</label>
+                                    <input type="number" step="any" min="0.1" id="user-dep-amt" oninput="calcDepositPreview()" required placeholder="مثال: 75000" class="w-full bg-[#120608] border border-red-500/25 rounded-xl p-2.5 text-sm text-white outline-none">
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-red-950/50 border border-[#ef4444]/25 flex items-center justify-between text-xs">
+                                <span class="text-red-100">المبلغ الصافي بالدولار:</span>
+                                <strong id="user-dep-usd-preview" class="text-emerald-400 text-base">$0.00</strong>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-red-100 mb-1">رقم العملية أو إثبات التحويل</label>
+                                <input type="text" id="user-dep-proof" required placeholder="أدخل رقم العملية أو رابط الصورة..." class="w-full bg-[#120608] border border-red-500/25 rounded-xl p-2.5 text-sm text-white outline-none">
+                            </div>
+                            <button type="submit" class="w-full py-3 rounded-2xl red-pill-btn text-white font-extrabold text-sm">
+                                إرسال طلب الإيداع للإدارة
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calcDepositPreview() {
+            const curr = document.getElementById("user-dep-curr")?.value;
+            const amt = parseFloat(document.getElementById("user-dep-amt")?.value) || 0;
+            const usd = curr === "SYP" ? (amt / storeData.exchange_rate) : amt;
+            const el = document.getElementById("user-dep-usd-preview");
+            if (el) el.textContent = formatDollarSign(usd);
+        }
+
+        function submitUserDeposit(e) {
+            e.preventDefault();
+            const methodId = document.getElementById("user-dep-method").value;
+            const method = storeData.deposit_methods.find(m => m.id === methodId);
+            const currency = document.getElementById("user-dep-curr").value;
+            const origAmt = parseFloat(document.getElementById("user-dep-amt").value);
+            const proof = document.getElementById("user-dep-proof").value.trim();
+
+            if (!method || origAmt <= 0 || !proof) return;
+
+            const usdAmount = currency === "SYP"
+                ? Number((origAmt / storeData.exchange_rate).toFixed(2))
+                : Number(origAmt.toFixed(2));
+
+            const depId = Math.floor(500 + Math.random() * 8999);
+            storeData.deposits.unshift({
+                id: depId,
+                user_id: storeData.current_user.id,
+                method_name: method.name,
+                currency,
+                original_amount: origAmt,
+                usd_amount: usdAmount,
+                proof,
+                status: "pending",
+                date: nowTimeStr()
+            });
+
+            pushNotification(`تم إرسال طلب إيداع #${depId} بقيمة ${formatDollarSign(usdAmount)} للإدارة.`);
+            saveStoreData();
+            showToast(`تم إرسال طلب الإيداع #${depId} بنجاح.`, "success");
+            navigateTo("orders");
+        }
+
+        function renderOrdersView() {
+            const orders = (storeData.orders || []).slice(0, 10);
+            const deposits = (storeData.deposits || []).slice(0, 10);
+
+            const ordersList = orders.length === 0
+                ? `<p class="text-center text-red-200/60 text-xs py-6">لا توجد طلبات شراء حتى الآن.</p>`
+                : orders.map(o => {
+                    const stBadge = o.status === "approved"
+                        ? `<span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-lg font-bold">مقبول</span>`
+                        : o.status === "rejected"
+                        ? `<span class="text-[11px] bg-red-500/25 text-red-300 border border-red-500/40 px-2.5 py-0.5 rounded-lg font-bold">مرفوض</span>`
+                        : `<span class="text-[11px] bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2.5 py-0.5 rounded-lg font-bold">قيد التنفيذ</span>`;
+
+                    return `
+                        <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="font-mono text-xs bg-red-500/20 text-[#ef4444] px-2 py-0.5 rounded font-bold">#${o.id}</span>
+                                    <h4 class="font-bold text-white text-sm">${o.item} (×${o.qty})</h4>
+                                </div>
+                                ${stBadge}
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-red-200/70">
+                                <div>الحساب: <strong class="text-red-200 font-mono">${o.player_id}</strong></div>
+                                <div>الإجمالي: <strong class="text-emerald-400">${formatDollarSign(o.total)}</strong></div>
+                                <div>التاريخ: <span>${o.date}</span></div>
+                            </div>
+                            ${o.code ? `
+                                <div class="flex items-center justify-between bg-emerald-950/40 border border-emerald-500/30 p-2.5 rounded-xl">
+                                    <span class="text-xs text-emerald-200">الكود / العملية: <code class="font-mono font-bold text-white">${o.code}</code></span>
+                                    <button onclick="copyToClipboard('${o.code}', 'الكود')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-bold">نسخ</button>
+                                </div>
+                            ` : ''}
+                            ${o.admin_reply ? `
+                                <div class="text-xs bg-red-950/50 border border-red-500/35 text-red-100 p-2.5 rounded-xl">
+                                    <strong>رد الإدارة:</strong> ${o.admin_reply}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join("");
+
+            const depositsList = deposits.length === 0
+                ? `<p class="text-center text-red-200/60 text-xs py-6">لا توجد طلبات إيداع مسجلة.</p>`
+                : deposits.map(d => `
+                    <div class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-bold text-white">#${d.id} - ${d.method_name}</div>
+                            <div class="text-[11px] text-red-200/70">${d.original_amount} ${d.currency} (<span class="text-emerald-400 font-bold">${formatDollarSign(d.usd_amount)}</span>) • ${d.proof}</div>
+                        </div>
+                        <span class="text-[11px] px-2.5 py-1 rounded-lg font-bold ${
+                            d.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' :
+                            d.status === 'rejected' ? 'bg-red-500/25 text-red-300' : 'bg-amber-500/20 text-amber-300'
+                        }">${d.status === 'approved' ? 'تمت الإضافة' : d.status === 'rejected' ? 'مرفوض' : 'معلق'}</span>
+                    </div>
+                `).join("");
+
+            const view = document.getElementById("view-orders");
+            view.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-7 glass-crimson rounded-3xl p-5 space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base sm:text-lg font-extrabold text-white">آخر 10 طلبات شراء</h2>
+                            <button onclick="navigateTo('home')" class="text-xs text-[#ef4444] font-bold">المتجر</button>
+                        </div>
+                        <div class="space-y-3">${ordersList}</div>
+                    </div>
+                    <div class="lg:col-span-5 glass-crimson rounded-3xl p-5 space-y-3.5">
+                        <h3 class="text-base font-extrabold text-white">طلبات الإيداع</h3>
+                        <div class="space-y-2.5">${depositsList}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHowToView() {
+            const steps = (storeData.settings.how_to_message || "").split("\n").map(line =>
+                `<div class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 text-xs sm:text-sm text-red-50 leading-relaxed">${line}</div>`
+            ).join("");
+
+            const view = document.getElementById("view-howto");
+            view.innerHTML = `
+                <div class="glass-crimson rounded-3xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-lg font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-question text-[#ef4444]"></i> كيفية الشحن واستخدام المتجر
+                        </h2>
+                        <button onclick="navigateTo('home')" class="text-xs text-[#ef4444] font-bold">رجوع</button>
+                    </div>
+                    <div class="space-y-2.5">${steps}</div>
+                </div>
+            `;
+        }
+
+        // ============================================================================
+        // 9. COMPREHENSIVE ADMIN PANEL (Hierarchical Categories, Sections, Subcats & Items)
+        // ============================================================================
+        let currentAdminSubTab = "orders";
+
+        function renderAdminView(subTab = currentAdminSubTab) {
+            currentAdminSubTab = subTab;
+            const pendingOrders = (storeData.orders || []).filter(o => o.status === "pending").length;
+            const pendingDeposits = (storeData.deposits || []).filter(d => d.status === "pending").length;
+
+            const view = document.getElementById("view-admin");
+            view.innerHTML = `
+                <div class="glass-crimson rounded-3xl p-4 sm:p-5 border border-red-500/35 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved text-[#ef4444]"></i> لوحة تحكم الإدارة - ${storeData.settings.store_name}
+                            </h2>
+                            <p class="text-xs text-red-200/70">إدارة الفئات المتداخلة والأقسام الداخلية والمنتجات والأكواد والطلبات</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="navigateTo('home')" class="px-3.5 py-2 rounded-xl bg-red-500/20 text-[#ef4444] text-xs font-bold">العودة للمتجر</button>
+                            <button onclick="exportStoreJson()" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">تصدير JSON</button>
+                            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-amber-600/20 text-amber-300 border border-amber-500/30 text-xs font-bold">
+                                استيراد JSON
+                                <input type="file" accept=".json" onchange="importStoreJson(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Admin Sub-navigation -->
+                    <div class="flex flex-wrap gap-2 bg-[#120608] p-2 rounded-2xl border border-red-500/20">
+                        <button onclick="renderAdminView('orders')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${subTab === 'orders' ? 'bg-red-600 text-white' : 'text-red-200/80 hover:bg-[#220b10]'}">
+                            الطلبات (${pendingOrders})
+                        </button>
+                        <button onclick="renderAdminView('deposits')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${subTab === 'deposits' ? 'bg-red-600 text-white' : 'text-red-200/80 hover:bg-[#220b10]'}">
+                            الإيداعات (${pendingDeposits})
+                        </button>
+                        <button onclick="renderAdminView('catalog')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${subTab === 'catalog' ? 'bg-red-600 text-white' : 'text-red-200/80 hover:bg-[#220b10]'}">
+                            الفئات والأقسام والمنتجات
+                        </button>
+                        <button onclick="renderAdminView('custom')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${subTab === 'custom' ? 'bg-red-600 text-white' : 'text-red-200/80 hover:bg-[#220b10]'}">
+                            القوائم المخصصة
+                        </button>
+                        <button onclick="renderAdminView('finance')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${subTab === 'finance' ? 'bg-red-600 text-white' : 'text-red-200/80 hover:bg-[#220b10]'}">
+                            الرصيد وسعر الصرف
+                        </button>
+                        <button onclick="renderAdminView('settings')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${subTab === 'settings' ? 'bg-red-600 text-white' : 'text-red-200/80 hover:bg-[#220b10]'}">
+                            التخصيص والقوالب
+                        </button>
+                    </div>
+
+                    <div id="admin-sub-content" class="pt-1"></div>
+                </div>
+            `;
+
+            const subContainer = document.getElementById("admin-sub-content");
+            if (subTab === "orders") renderAdminOrdersTab(subContainer);
+            else if (subTab === "deposits") renderAdminDepositsTab(subContainer);
+            else if (subTab === "catalog") renderAdminCatalogTab(subContainer);
+            else if (subTab === "custom") renderAdminCustomMenusTab(subContainer);
+            else if (subTab === "finance") renderAdminFinanceTab(subContainer);
+            else if (subTab === "settings") renderAdminSettingsTab(subContainer);
+        }
+
+        // 9.1 Admin Orders
+        function renderAdminOrdersTab(container) {
+            const orders = storeData.orders || [];
+            if (orders.length === 0) {
+                container.innerHTML = `<p class="text-center text-red-200/60 text-sm py-8">لا توجد طلبات حالياً.</p>`;
+                return;
+            }
+            container.innerHTML = `<div class="space-y-3">` + orders.map(o => `
+                <div class="bg-[#120608] p-4 rounded-2xl border ${o.status === 'pending' ? 'border-amber-500/40' : 'border-red-950'} flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs bg-red-500/20 text-[#ef4444] px-2 py-0.5 rounded font-bold">#${o.id}</span>
+                            <strong class="text-white text-sm">${o.item} (×${o.qty})</strong>
+                            <span class="text-[11px] px-2 py-0.5 rounded font-bold ${
+                                o.status === 'pending' ? 'bg-amber-500/20 text-amber-300' :
+                                o.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/25 text-red-300'
+                            }">${o.status === 'pending' ? 'معلق' : o.status === 'approved' ? 'مقبول' : 'مرفوض'}</span>
+                        </div>
+                        <div class="text-xs text-red-200/70">
+                            المسار: <span class="text-red-200">${o.category}</span> • ID الحساب: <code class="text-red-200 font-mono select-all">${o.player_id}</code> • الإجمالي: <strong class="text-emerald-400">${formatDollarSign(o.total)}</strong>
+                        </div>
+                        ${o.code ? `<div class="text-xs text-emerald-300">الكود المسلّم: <code class="font-mono">${o.code}</code></div>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${o.status === "pending" ? `
+                            <button onclick="adminApproveOrder(${o.id})" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">قبول الشحن</button>
+                            <button onclick="adminRejectOrder(${o.id})" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold">رفض وإرجاع الرصيد</button>
+                        ` : ''}
+                        <button onclick="openReplyModal(${o.id})" class="px-3.5 py-2 rounded-xl bg-red-500/20 text-red-200 border border-red-500/35 text-xs font-bold">رد</button>
+                    </div>
+                </div>
+            `).join("") + `</div>`;
+        }
+
+        function adminApproveOrder(orderId) {
+            const order = storeData.orders.find(o => o.id === orderId);
+            if (!order || order.status !== "pending") return;
+
+            let codeStr = "";
+            if (order.source_type === "store") {
+                const resolved = findStoreItemByPath(order.parent_id);
+                const item = resolved?.item;
+                if (item && item.codes && item.codes.length >= order.qty) {
+                    const pulled = item.codes.splice(0, order.qty);
+                    item.used_codes = (item.used_codes || []).concat(pulled);
+                    codeStr = pulled.join(" | ");
+                }
+            }
+            if (!codeStr) {
+                codeStr = "OP-" + Math.floor(1000 + Math.random() * 9000);
+            }
+
+            order.status = "approved";
+            order.code = codeStr;
+
+            const notifText = storeData.settings.approve_template
+                .replace(/{order_id}/g, order.id)
+                .replace(/{code}/g, codeStr)
+                .replace(/{category}/g, order.category)
+                .replace(/{item}/g, order.item)
+                .replace(/{qty}/g, order.qty)
+                .replace(/{total}/g, order.total)
+                .replace(/{player_id}/g, order.player_id);
+
+            pushNotification(notifText);
+            saveStoreData();
+            showToast(`تم قبول الطلب #${orderId} وتسليم: ${codeStr}`, "success");
+            renderAdminView("orders");
+        }
+
+        function adminRejectOrder(orderId) {
+            const order = storeData.orders.find(o => o.id === orderId);
+            if (!order || order.status !== "pending") return;
+
+            order.status = "rejected";
+            storeData.current_user.balance = Number((storeData.current_user.balance + order.total).toFixed(2));
+
+            const notifText = storeData.settings.reject_template
+                .replace(/{order_id}/g, order.id)
+                .replace(/{item}/g, order.item)
+                .replace(/{total}/g, order.total);
+
+            pushNotification(notifText);
+            saveStoreData();
+            showToast(`تم رفض الطلب #${orderId} وإرجاع الرصيد للمستخدم.`, "warning");
+            renderAdminView("orders");
+        }
+
+        function openReplyModal(orderId) {
+            activeReplyOrderId = orderId;
+            const o = storeData.orders.find(x => x.id === orderId);
+            document.getElementById("reply-modal-info").textContent = `الرد على الطلب #${o.id} (${o.item})`;
+            document.getElementById("reply-modal-input").value = o.admin_reply || "";
+            const m = document.getElementById("reply-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeReplyModal() {
+            const m = document.getElementById("reply-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function confirmAdminReply() {
+            const o = storeData.orders.find(x => x.id === activeReplyOrderId);
+            if (!o) return;
+            o.admin_reply = document.getElementById("reply-modal-input").value.trim();
+            pushNotification(`رد جديد من الإدارة على طلبك #${o.id}: ${o.admin_reply}`);
+            saveStoreData();
+            closeReplyModal();
+            showToast("تم إرسال الرد للمستخدم.", "success");
+            renderAdminView("orders");
+        }
+
+        // 9.2 Admin Deposits
+        function renderAdminDepositsTab(container) {
+            const deps = storeData.deposits || [];
+            if (deps.length === 0) {
+                container.innerHTML = `<p class="text-center text-red-200/60 text-sm py-8">لا توجد طلبات إيداع.</p>`;
+                return;
+            }
+            container.innerHTML = `<div class="space-y-3">` + deps.map(d => `
+                <div class="bg-[#120608] p-4 rounded-2xl border ${d.status === 'pending' ? 'border-amber-500/40' : 'border-red-950'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="text-sm font-bold text-white">#${d.id} - ${d.method_name}</div>
+                        <div class="text-xs text-red-200/70">المبلغ: ${d.original_amount} ${d.currency} • الصافي: <strong class="text-emerald-400">${formatDollarSign(d.usd_amount)}</strong></div>
+                        <div class="text-xs text-red-200 font-mono">الإثبات: ${d.proof}</div>
+                    </div>
+                    ${d.status === "pending" ? `
+                        <div class="flex gap-2">
+                            <button onclick="adminApproveDeposit(${d.id})" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">قبول وإضافة الرصيد</button>
+                            <button onclick="adminRejectDeposit(${d.id})" class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-xs font-bold">رفض</button>
+                        </div>
+                    ` : `<span class="text-xs font-bold ${d.status === 'approved' ? 'text-emerald-400' : 'text-red-400'}">${d.status === 'approved' ? 'مقبول' : 'مرفوض'}</span>`}
+                </div>
+            `).join("") + `</div>`;
+        }
+
+        function adminApproveDeposit(depId) {
+            const d = storeData.deposits.find(x => x.id === depId);
+            if (!d || d.status !== "pending") return;
+            d.status = "approved";
+            storeData.current_user.balance = Number((storeData.current_user.balance + d.usd_amount).toFixed(2));
+            pushNotification(`تم قبول إيداعك #${d.id} وإضافة ${formatDollarSign(d.usd_amount)} إلى رصيدك.`);
+            saveStoreData();
+            showToast(`تمت إضافة ${formatDollarSign(d.usd_amount)} لرصيد المستخدم.`, "success");
+            renderAdminView("deposits");
+        }
+
+        function adminRejectDeposit(depId) {
+            const d = storeData.deposits.find(x => x.id === depId);
+            if (!d || d.status !== "pending") return;
+            d.status = "rejected";
+            pushNotification(`تم رفض طلب الإيداع #${d.id}. يرجى التأكد من بيانات التحويل.`);
+            saveStoreData();
+            showToast("تم رفض طلب الإيداع.", "warning");
+            renderAdminView("deposits");
+        }
+
+        // 9.3 Admin Hierarchical Catalog (Categories -> Inner Sections -> Sub-Categories -> Items)
+        function renderAdminCatalogTab(container) {
+            const cats = storeData.categories || [];
+            const catOpts = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join("");
+
+            let secOpts = "";
+            let subOpts = "";
+            cats.forEach(c => {
+                (c.inner_sections || []).forEach(s => {
+                    secOpts += `<option value="${c.id}|${s.id}">${c.name} / ${s.name}</option>`;
+                    (s.sub_categories || []).forEach(sc => {
+                        subOpts += `<option value="${c.id}|${s.id}|${sc.id}">${c.name} / ${s.name} / ${sc.name}</option>`;
+                    });
+                });
+            });
+
+            const treeHtml = cats.map(cat => `
+                <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/25 space-y-3">
+                    <div class="flex items-center justify-between border-b border-red-950 pb-2">
+                        <strong class="text-white text-sm"><i class="fa-solid ${cat.icon} text-[#ef4444] ml-1.5"></i> ${cat.name}</strong>
+                        <button onclick="adminDeleteCategory('${cat.id}')" class="text-xs text-red-400 hover:underline">حذف الفئة الرئيسية</button>
+                    </div>
+
+                    ${(cat.inner_sections || []).map(sec => `
+                        <div class="bg-[#1b090d] p-3 rounded-xl border border-red-500/15 space-y-2.5 mr-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-red-200"><i class="fa-solid fa-folder-open text-[#ef4444] ml-1"></i> قسم داخلي: ${sec.name}</span>
+                                <button onclick="adminDeleteInnerSection('${cat.id}', '${sec.id}')" class="text-[11px] text-red-400 hover:underline">حذف القسم الداخلي</button>
+                            </div>
+
+                            ${(sec.sub_categories || []).map(sub => {
+                                const subPathPrefix = `${cat.id}|${sec.id}|${sub.id}`;
+                                return `
+                                    <div class="bg-[#120608] p-2.5 rounded-xl border border-red-950 space-y-2 mr-3">
+                                        <div class="flex items-center justify-between">
+                                            <span class="text-xs font-bold text-red-300">فئة فرعية: ${sub.name}</span>
+                                            <button onclick="adminDeleteSubCategory('${cat.id}', '${sec.id}', '${sub.id}')" class="text-[10px] text-red-400">حذف</button>
+                                        </div>
+                                        <div class="space-y-1.5">
+                                            ${(sub.items || []).map(it => {
+                                                const fullPath = `${subPathPrefix}|${it.id}`;
+                                                return `
+                                                    <div class="flex flex-wrap items-center justify-between gap-2 bg-[#1b090d] p-2 rounded-lg text-xs">
+                                                        <div>
+                                                            <strong class="text-white">${it.name}</strong> (<span class="text-emerald-400">${formatDollarSign(it.price)}</span>)
+                                                            <span class="mr-1.5 px-1.5 py-0.5 rounded text-[10px] ${it.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-red-500/25 text-red-300'}">${it.active ? 'نشط' : 'متوقف'}</span>
+                                                            <span class="px-1.5 py-0.5 rounded text-[10px] bg-red-500/20 text-red-200">أكواد: ${(it.codes || []).length}</span>
+                                                        </div>
+                                                        <div class="flex flex-wrap gap-1">
+                                                            <button onclick="openCodesModal('${fullPath}')" class="px-2 py-1 rounded bg-red-600/30 text-red-100 text-[11px] font-bold">الأكواد</button>
+                                                            <button onclick="adminToggleItemActive('${fullPath}')" class="px-2 py-1 rounded bg-amber-600/25 text-amber-300 text-[11px] font-bold">${it.active ? 'إيقاف' : 'تفعيل'}</button>
+                                                            <button onclick="adminToggleCodesOnly('${fullPath}')" class="px-2 py-1 rounded bg-rose-700/30 text-rose-200 text-[11px] font-bold">${it.codes_only ? 'codes_only: ON' : 'codes_only: OFF'}</button>
+                                                            <button onclick="adminDeleteItem('${fullPath}')" class="px-2 py-1 rounded bg-red-700/35 text-red-200 text-[11px] font-bold">حذف</button>
+                                                        </div>
+                                                    </div>
+                                                `;
+                                            }).join("") || '<p class="text-[11px] text-red-200/50">لا توجد منتجات.</p>'}
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    `).join("")}
+                </div>
+            `).join("");
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-4 space-y-3.5">
+                        <!-- Add Main Category -->
+                        <form onsubmit="adminAddCategory(event)" class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 space-y-2">
+                            <h4 class="font-bold text-white text-xs">1. إضافة فئة رئيسية</h4>
+                            <input type="text" id="adm-cat-name" required placeholder="مثال: قسم الألعاب" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <input type="text" id="adm-cat-sub" placeholder="وصف قصير" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <button type="submit" class="w-full py-2 rounded-xl red-pill-btn text-white text-xs font-bold">إضافة الفئة الرئيسية</button>
+                        </form>
+
+                        <!-- Add Inner Section -->
+                        <form onsubmit="adminAddInnerSection(event)" class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 space-y-2">
+                            <h4 class="font-bold text-white text-xs">2. إضافة قسم داخلي (مثال: فري فاير)</h4>
+                            <select id="adm-sec-cat" required class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">${catOpts}</select>
+                            <input type="text" id="adm-sec-name" required placeholder="اسم القسم الداخلي (مثال: فري فاير)" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <button type="submit" class="w-full py-2 rounded-xl bg-red-800 hover:bg-red-700 text-white text-xs font-bold">إضافة القسم الداخلي</button>
+                        </form>
+
+                        <!-- Add Sub-Category -->
+                        <form onsubmit="adminAddSubCategory(event)" class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 space-y-2">
+                            <h4 class="font-bold text-white text-xs">3. إضافة فئة فرعية (مثال: الجواهر)</h4>
+                            <select id="adm-sub-sec" required class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">${secOpts}</select>
+                            <input type="text" id="adm-sub-name" required placeholder="اسم الفئة الفرعية (مثال: الجواهر)" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <button type="submit" class="w-full py-2 rounded-xl bg-rose-800 hover:bg-rose-700 text-white text-xs font-bold">إضافة الفئة الفرعية</button>
+                        </form>
+
+                        <!-- Add Product -->
+                        <form onsubmit="adminAddProduct(event)" class="bg-[#120608] p-3.5 rounded-2xl border border-red-500/20 space-y-2">
+                            <h4 class="font-bold text-white text-xs">4. إضافة منتج داخل فئة فرعية</h4>
+                            <select id="adm-prod-sub" required class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">${subOpts}</select>
+                            <input type="text" id="adm-prod-name" required placeholder="اسم المنتج" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <input type="number" step="0.01" min="0.01" id="adm-prod-price" required placeholder="السعر ($)" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <input type="url" id="adm-prod-img" placeholder="رابط صورة المنتج (اختياري)" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <label class="flex items-center gap-2 text-xs text-red-100">
+                                <input type="checkbox" id="adm-prod-codesonly"> وضع الأكواد فقط (codes_only)
+                            </label>
+                            <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">إضافة المنتج</button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-8 space-y-3">${treeHtml}</div>
+                </div>
+            `;
+        }
+
+        function adminAddCategory(e) {
+            e.preventDefault();
+            const name = document.getElementById("adm-cat-name").value.trim();
+            const subtitle = document.getElementById("adm-cat-sub").value.trim();
+            if (!name) return;
+            storeData.categories.push({
+                id: "cat_" + Date.now(),
+                name,
+                subtitle,
+                icon: "fa-layer-group",
+                badges: ["SULTAN"],
+                items: [],
+                inner_sections: []
+            });
+            saveStoreData();
+            showToast("تمت إضافة الفئة الرئيسية.", "success");
+            renderAdminView("catalog");
+        }
+
+        function adminDeleteCategory(catId) {
+            storeData.categories = storeData.categories.filter(c => c.id !== catId);
+            saveStoreData();
+            renderAdminView("catalog");
+        }
+
+        function adminAddInnerSection(e) {
+            e.preventDefault();
+            const cat = storeData.categories.find(c => c.id === document.getElementById("adm-sec-cat").value);
+            const name = document.getElementById("adm-sec-name").value.trim();
+            if (!cat || !name) return;
+            cat.inner_sections = cat.inner_sections || [];
+            cat.inner_sections.push({
+                id: "sec_" + Date.now(),
+                name,
+                subtitle: "",
+                icon: "fa-folder-open",
+                items: [],
+                sub_categories: []
+            });
+            saveStoreData();
+            showToast("تمت إضافة القسم الداخلي.", "success");
+            renderAdminView("catalog");
+        }
+
+        function adminDeleteInnerSection(catId, secId) {
+            const cat = storeData.categories.find(c => c.id === catId);
+            if (cat) {
+                cat.inner_sections = (cat.inner_sections || []).filter(s => s.id !== secId);
+                saveStoreData();
+                renderAdminView("catalog");
+            }
+        }
+
+        function adminAddSubCategory(e) {
+            e.preventDefault();
+            const val = document.getElementById("adm-sub-sec").value;
+            const name = document.getElementById("adm-sub-name").value.trim();
+            if (!val || !name) return;
+            const [catId, secId] = val.split("|");
+            const sec = storeData.categories.find(c => c.id === catId)?.inner_sections?.find(s => s.id === secId);
+            if (!sec) return;
+            sec.sub_categories = sec.sub_categories || [];
+            sec.sub_categories.push({
+                id: "sub_" + Date.now(),
+                name,
+                subtitle: "",
+                items: []
+            });
+            saveStoreData();
+            showToast("تمت إضافة الفئة الفرعية.", "success");
+            renderAdminView("catalog");
+        }
+
+        function adminDeleteSubCategory(catId, secId, subId) {
+            const sec = storeData.categories.find(c => c.id === catId)?.inner_sections?.find(s => s.id === secId);
+            if (sec) {
+                sec.sub_categories = (sec.sub_categories || []).filter(sc => sc.id !== subId);
+                saveStoreData();
+                renderAdminView("catalog");
+            }
+        }
+
+        function adminAddProduct(e) {
+            e.preventDefault();
+            const val = document.getElementById("adm-prod-sub").value;
+            if (!val) return;
+            const [catId, secId, subId] = val.split("|");
+            const sub = storeData.categories.find(c => c.id === catId)?.inner_sections?.find(s => s.id === secId)?.sub_categories?.find(sc => sc.id === subId);
+            if (!sub) return;
+
+            const name = document.getElementById("adm-prod-name").value.trim();
+            const price = parseFloat(document.getElementById("adm-prod-price").value);
+            const img = document.getElementById("adm-prod-img").value.trim() || `https://placehold.co/400x240/1f070c/ef4444?text=${encodeURIComponent(name)}`;
+            const codesOnly = document.getElementById("adm-prod-codesonly").checked;
+
+            sub.items.push({
+                id: "item_" + Date.now(),
+                name,
+                price,
+                image: img,
+                active: true,
+                codes_only: codesOnly,
+                codes: [],
+                used_codes: []
+            });
+            saveStoreData();
+            showToast("تمت إضافة المنتج بنجاح.", "success");
+            renderAdminView("catalog");
+        }
+
+        function adminToggleItemActive(fullPath) {
+            const resolved = findStoreItemByPath(fullPath);
+            if (resolved?.item) {
+                resolved.item.active = !resolved.item.active;
+                saveStoreData();
+                renderAdminView("catalog");
+            }
+        }
+
+        function adminToggleCodesOnly(fullPath) {
+            const resolved = findStoreItemByPath(fullPath);
+            if (resolved?.item) {
+                resolved.item.codes_only = !resolved.item.codes_only;
+                saveStoreData();
+                renderAdminView("catalog");
+            }
+        }
+
+        function adminDeleteItem(fullPath) {
+            const resolved = findStoreItemByPath(fullPath);
+            if (resolved) {
+                const idx = resolved.containerItems.findIndex(i => i.id === resolved.item.id);
+                if (idx !== -1) resolved.containerItems.splice(idx, 1);
+                saveStoreData();
+                renderAdminView("catalog");
+            }
+        }
+
+        // Codes Modal
+        function openCodesModal(fullPath) {
+            const resolved = findStoreItemByPath(fullPath);
+            if (!resolved?.item) return;
+            const it = resolved.item;
+
+            const listHtml = (it.codes || []).map((c, idx) => `
+                <div class="flex items-center justify-between bg-[#120608] px-3 py-2 rounded-xl border border-red-950 text-xs font-mono">
+                    <span class="text-red-200">${c}</span>
+                    <button onclick="deleteOneCode('${fullPath}', ${idx})" class="text-red-400">حذف</button>
+                </div>
+            `).join("");
+
+            document.getElementById("codes-modal-body").innerHTML = `
+                <h3 class="text-base font-extrabold text-white mb-1">أكواد المنتج: ${it.name}</h3>
+                <p class="text-xs text-red-200/70 mb-3">المتوفر: ${(it.codes || []).length} | المستخدم: ${(it.used_codes || []).length}</p>
+                <textarea id="bulk-codes-box" rows="4" placeholder="أدخل الأكواد هنا (كود واحد في كل سطر)..." class="w-full bg-[#120608] border border-red-500/25 rounded-2xl p-3 text-xs font-mono text-white outline-none mb-2.5"></textarea>
+                <div class="flex gap-2 mb-4">
+                    <button onclick="saveBulkCodes('${fullPath}')" class="flex-1 py-2 rounded-xl red-pill-btn text-white text-xs font-bold">إضافة الأكواد</button>
+                    <button onclick="wipeAllCodes('${fullPath}')" class="px-3.5 py-2 rounded-xl bg-red-700/30 text-red-200 text-xs font-bold">مسح الكل</button>
+                </div>
+                <div class="space-y-1.5 max-h-44 overflow-y-auto">${listHtml || '<p class="text-xs text-red-200/50 text-center">لا توجد أكواد.</p>'}</div>
+            `;
+            const m = document.getElementById("codes-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeCodesModal() {
+            const m = document.getElementById("codes-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function saveBulkCodes(fullPath) {
+            const it = findStoreItemByPath(fullPath)?.item;
+            const lines = document.getElementById("bulk-codes-box").value.split("\n").map(l => l.trim()).filter(Boolean);
+            if (!it || lines.length === 0) return;
+            it.codes = (it.codes || []).concat(lines);
+            saveStoreData();
+            showToast(`تمت إضافة ${lines.length} كود.`, "success");
+            openCodesModal(fullPath);
+            renderAdminView("catalog");
+        }
+
+        function deleteOneCode(fullPath, idx) {
+            const it = findStoreItemByPath(fullPath)?.item;
+            if (!it) return;
+            it.codes.splice(idx, 1);
+            saveStoreData();
+            openCodesModal(fullPath);
+            renderAdminView("catalog");
+        }
+
+        function wipeAllCodes(fullPath) {
+            const it = findStoreItemByPath(fullPath)?.item;
+            if (!it) return;
+            it.codes = [];
+            saveStoreData();
+            openCodesModal(fullPath);
+            renderAdminView("catalog");
+        }
+
+        // 9.4 Admin Custom Menus
+        function renderAdminCustomMenusTab(container) {
+            const menus = storeData.custom_menus || [];
+            const menuOpts = menus.map(m => `<option value="${m.id}">${m.label}</option>`).join("");
+            let subOpts = "";
+            menus.forEach(m => (m.subcategories || []).forEach(s => {
+                subOpts += `<option value="${m.id}:${s.id}">${m.label} / ${s.name}</option>`;
+            }));
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div class="lg:col-span-5 space-y-3">
+                        <form onsubmit="adminCreateCustomMenu(event)" class="bg-[#120608] p-4 rounded-2xl border border-red-500/25 space-y-2">
+                            <h4 class="text-xs font-bold text-red-200">1. إضافة قائمة مخصصة</h4>
+                            <input type="text" id="cm-label" required placeholder="اسم القائمة (مثال: معروضات VIP)" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <button type="submit" class="w-full py-2 rounded-xl red-pill-btn text-white text-xs font-bold">إنشاء القائمة</button>
+                        </form>
+                        <form onsubmit="adminCreateCustomSub(event)" class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-2">
+                            <h4 class="text-xs font-bold text-white">2. إضافة قسم فرعي</h4>
+                            <select id="cm-sub-parent" required class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">${menuOpts}</select>
+                            <input type="text" id="cm-sub-name" required placeholder="اسم القسم الفرعي" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <button type="submit" class="w-full py-2 rounded-xl bg-red-800 text-white text-xs font-bold">إضافة القسم</button>
+                        </form>
+                        <form onsubmit="adminCreateCustomItem(event)" class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-2">
+                            <h4 class="text-xs font-bold text-white">3. إضافة منتج وميزة للقائمة</h4>
+                            <select id="cm-item-sub" required class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">${subOpts}</select>
+                            <input type="text" id="cm-item-name" required placeholder="اسم المنتج" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <input type="number" step="0.01" id="cm-item-price" required placeholder="السعر ($)" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <input type="text" id="cm-item-feat" placeholder="ميزة المنتج" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2 text-xs text-white outline-none">
+                            <button type="submit" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">إضافة المنتج</button>
+                        </form>
+                    </div>
+                    <div class="lg:col-span-7 space-y-3">
+                        ${menus.map(m => `
+                            <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/25 space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <strong class="text-red-200 text-sm">${m.label}</strong>
+                                    <button onclick="adminDeleteCustomMenu('${m.id}')" class="text-xs text-red-400">حذف</button>
+                                </div>
+                                ${(m.subcategories || []).map(s => `
+                                    <div class="text-xs text-red-100/80 pr-2 border-r-2 border-red-500/40">
+                                        <strong>${s.name}:</strong> ${(s.items || []).map(i => `${i.name} ($${i.price})`).join(" • ") || "فارغ"}
+                                    </div>
+                                `).join("")}
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function adminCreateCustomMenu(e) {
+            e.preventDefault();
+            storeData.custom_menus.push({ id: "menu_" + Date.now(), label: document.getElementById("cm-label").value.trim(), subcategories: [] });
+            saveStoreData();
+            renderAdminView("custom");
+        }
+
+        function adminDeleteCustomMenu(id) {
+            storeData.custom_menus = storeData.custom_menus.filter(m => m.id !== id);
+            saveStoreData();
+            renderAdminView("custom");
+        }
+
+        function adminCreateCustomSub(e) {
+            e.preventDefault();
+            const m = storeData.custom_menus.find(x => x.id === document.getElementById("cm-sub-parent").value);
+            if (!m) return;
+            m.subcategories.push({ id: "sub_" + Date.now(), name: document.getElementById("cm-sub-name").value.trim(), items: [] });
+            saveStoreData();
+            renderAdminView("custom");
+        }
+
+        function adminCreateCustomItem(e) {
+            e.preventDefault();
+            const val = document.getElementById("cm-item-sub").value;
+            if (!val) return;
+            const [mId, sId] = val.split(":");
+            const sub = storeData.custom_menus.find(x => x.id === mId)?.subcategories.find(s => s.id === sId);
+            if (!sub) return;
+            const name = document.getElementById("cm-item-name").value.trim();
+            sub.items.push({
+                id: "citem_" + Date.now(),
+                name,
+                price: parseFloat(document.getElementById("cm-item-price").value),
+                feature: document.getElementById("cm-item-feat").value.trim(),
+                image: `https://placehold.co/400x240/1f070c/ef4444?text=${encodeURIComponent(name)}`,
+                active: true
+            });
+            saveStoreData();
+            renderAdminView("custom");
+        }
+
+        // 9.5 Admin Finance
+        function renderAdminFinanceTab(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <form onsubmit="adminSaveRate(event)" class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-3">
+                        <h4 class="font-bold text-white text-sm">تعديل سعر صرف الدولار مقابل الليرة السورية</h4>
+                        <input type="number" id="adm-rate-val" value="${storeData.exchange_rate}" required class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-sm text-white font-bold outline-none">
+                        <button type="submit" class="w-full py-2.5 rounded-xl red-pill-btn text-white text-xs font-bold">حفظ سعر الصرف</button>
+                    </form>
+
+                    <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-3">
+                        <h4 class="font-bold text-white text-sm">إضافة أو خصم رصيد المستخدم (${storeData.current_user.id})</h4>
+                        <p class="text-xs text-red-200/70">الرصيد الحالي: <strong class="text-emerald-400">${formatDollarSign(storeData.current_user.balance)}</strong></p>
+                        <input type="number" step="0.01" id="adm-bal-amt" placeholder="المبلغ بالدولار ($)" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-sm text-white outline-none">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="adminAdjustBalance('add')" class="py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">+ إضافة رصيد (add)</button>
+                            <button onclick="adminAdjustBalance('sub')" class="py-2.5 rounded-xl bg-red-600 text-white text-xs font-bold">- خصم رصيد (delate)</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function adminSaveRate(e) {
+            e.preventDefault();
+            const r = parseFloat(document.getElementById("adm-rate-val").value);
+            if (r > 0) {
+                storeData.exchange_rate = r;
+                saveStoreData();
+                showToast("تم تحديث سعر الصرف.", "success");
+            }
+        }
+
+        function adminAdjustBalance(mode) {
+            const amt = parseFloat(document.getElementById("adm-bal-amt").value);
+            if (!amt || amt <= 0) return;
+            if (mode === "add") {
+                storeData.current_user.balance = Number((storeData.current_user.balance + amt).toFixed(2));
+                pushNotification(`تمت إضافة ${formatDollarSign(amt)} إلى رصيدك من قبل الإدارة.`);
+                showToast(`تمت إضافة ${formatDollarSign(amt)} بنجاح.`, "success");
+            } else {
+                storeData.current_user.balance = Math.max(0, Number((storeData.current_user.balance - amt).toFixed(2)));
+                pushNotification(`تم خصم ${formatDollarSign(amt)} من رصيدك من قبل الإدارة.`);
+                showToast(`تم خصم ${formatDollarSign(amt)}.`, "warning");
+            }
+            saveStoreData();
+            renderAdminView("finance");
+        }
+
+        // 9.6 Admin Settings & Templates
+        function renderAdminSettingsTab(container) {
+            const s = storeData.settings;
+            const keys = ["store", "balance", "deposits", "orders", "how_to"];
+            const btnsHtml = keys.map(k => `
+                <div class="flex items-center gap-2 bg-[#1b090d] p-2.5 rounded-xl border border-red-950">
+                    <input type="checkbox" id="set-btn-en-${k}" ${s.buttons[k]?.enabled ? "checked" : ""}>
+                    <input type="text" id="set-btn-lbl-${k}" value="${s.buttons[k]?.label || ''}" class="flex-1 bg-transparent text-xs text-white outline-none">
+                </div>
+            `).join("");
+
+            container.innerHTML = `
+                <form onsubmit="adminSaveSettings(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-3">
+                        <label class="block text-xs text-red-200/70">اسم الموقع</label>
+                        <input type="text" id="set-name" value="${s.store_name}" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-xs text-white outline-none">
+                        <label class="block text-xs text-red-200/70">الرسالة الترحيبية ({name})</label>
+                        <textarea id="set-welcome" rows="2" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-xs text-white outline-none">${s.welcome_message}</textarea>
+                        <label class="block text-xs text-red-200/70">رسالة توقف الأزرار والأقسام</label>
+                        <input type="text" id="set-dis-msg" value="${s.disabled_button_message}" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-xs text-white outline-none">
+                        <div class="space-y-1.5">${btnsHtml}</div>
+                    </div>
+                    <div class="bg-[#120608] p-4 rounded-2xl border border-red-500/20 space-y-3 flex flex-col justify-between">
+                        <div class="space-y-2.5">
+                            <label class="block text-xs text-red-200/70">قالب رسالة القبول</label>
+                            <textarea id="set-app-tpl" rows="3" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-xs text-white outline-none">${s.approve_template}</textarea>
+                            <label class="block text-xs text-red-200/70">قالب رسالة الرفض</label>
+                            <textarea id="set-rej-tpl" rows="2" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-xs text-white outline-none">${s.reject_template}</textarea>
+                            <label class="block text-xs text-red-200/70">شرح كيفية الشحن</label>
+                            <textarea id="set-howto" rows="3" class="w-full bg-[#1b090d] border border-red-900 rounded-xl p-2.5 text-xs text-white outline-none">${s.how_to_message}</textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl red-pill-btn text-white text-xs font-bold">حفظ التخصيصات</button>
+                    </div>
+                </form>
+            `;
+        }
+
+        function adminSaveSettings(e) {
+            e.preventDefault();
+            const s = storeData.settings;
+            s.store_name = document.getElementById("set-name").value.trim() || s.store_name;
+            s.welcome_message = document.getElementById("set-welcome").value;
+            s.disabled_button_message = document.getElementById("set-dis-msg").value;
+            s.approve_template = document.getElementById("set-app-tpl").value;
+            s.reject_template = document.getElementById("set-rej-tpl").value;
+            s.how_to_message = document.getElementById("set-howto").value;
+
+            ["store", "balance", "deposits", "orders", "how_to"].forEach(k => {
+                s.buttons[k].enabled = document.getElementById(`set-btn-en-${k}`).checked;
+                s.buttons[k].label = document.getElementById(`set-btn-lbl-${k}`).value.trim() || s.buttons[k].label;
+            });
+
+            saveStoreData();
+            showToast("تم حفظ الإعدادات بنجاح.", "success");
+        }
+
+        // ============================================================================
+        // 10. SUPPORT MODAL & JSON IMPORT/EXPORT
+        // ============================================================================
+        function openSupportModal() {
+            refreshHeaderAndWallet();
+            const m = document.getElementById("support-modal");
+            m.classList.remove("hidden");
+            m.classList.add("flex");
+        }
+
+        function closeSupportModal() {
+            const m = document.getElementById("support-modal");
+            m.classList.add("hidden");
+            m.classList.remove("flex");
+        }
+
+        function exportStoreJson() {
+            const blob = new Blob([JSON.stringify(storeData, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "store_data.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            showToast("تم تصدير ملف store_data.json بنجاح.", "success");
+        }
+
+        function importStoreJson(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    storeData = { ...DEFAULT_STORE_DATA, ...parsed };
+                    saveStoreData();
+                    showToast("تم استيراد البيانات بنجاح.", "success");
+                    renderAdminView(currentAdminSubTab);
+                } catch {
+                    showToast("ملف JSON غير صالح.", "error");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // ============================================================================
+        // 11. INITIALIZE ON WINDOW LOAD
+        // ============================================================================
+        window.onload = function () {
+            refreshHeaderAndWallet();
+            renderHeroSlider();
+            startHeroAutoPlay();
+            renderHomeCategories();
+        };
+    </script>
+</body>
+</html>
